@@ -152,7 +152,7 @@ El agente lo actualiza en cada sesión de diseño.
 | — | — | — | — | — |
 
 **Molestias de uso anotadas antes o durante la etapa** (material para el diseño):
-- —
+- **Mis cuadernos en pantalla estrecha** (visto en un emulador de teléfono, 411 dp; 25/12/2026): el título sale letra por letra en vertical y se monta sobre «Respaldo». En 1280 × 800 dp se ve bien. Falta comprobar la tablet en vertical y con la pantalla dividida.
 
 ## 9. Criterios de aceptación
 
