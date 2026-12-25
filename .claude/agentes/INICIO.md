@@ -1,6 +1,6 @@
 # INICIO.md: mensaje de inicio de cada agente
 
-> Para Leyni. Abre una sesión nueva en la carpeta `C:\dev\tablet_app`, ponle el nombre exacto del rol, elige el modelo y pega su mensaje. El nombre importa: es la dirección a la que le escriben los demás agentes.
+> Para Leyni. Abre una sesión nueva en la carpeta `C:\dev\tablet_app`, ponle el nombre exacto del rol, elige el modelo y pega su mensaje. El nombre y la carpeta importan: con los dos lo encuentran los demás agentes (`MENSAJES.md` §1).
 
 | Sesión | Modelo | Cuándo se abre |
 | --- | --- | --- |
