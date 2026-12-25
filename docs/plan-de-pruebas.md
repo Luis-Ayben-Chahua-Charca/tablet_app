@@ -1,5 +1,7 @@
 # Plan de pruebas de la app de notas y biblioteca
 
+> **⛔ Participación del dueño: SUSPENDIDA desde el 25/12/2026, hasta que Leyni avise.** Donde este documento diga que «el dueño» decide, prueba, diseña o aprueba, lo hace **Leyni**. Reglas completas en `AGENTS.md`.
+
 **Versión:** 1.1
 **Basado en:** `docs/requisitos.md` v1.1 y `docs/arquitectura.md` v1.0
 **Fecha:** 16/11/2026

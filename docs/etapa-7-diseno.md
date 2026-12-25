@@ -1,8 +1,10 @@
 # Etapa 7: diseño visual de la interfaz (PC-03)
 
-**Versión:** 1.0, aprobada por Leyni
-**Fecha:** 22/11/2026
-**Basado en:** `requisitos.md` v1.3 (PC-03, §7) y `plan-de-pruebas.md` (CP-17, PA-10)
+> **⛔ Participación del dueño: SUSPENDIDA desde el 25/12/2026, hasta que Leyni avise.** Donde este documento diga que «el dueño» decide, prueba, diseña o aprueba, lo hace **Leyni**. Reglas completas en `AGENTS.md`.
+
+**Versión:** 1.1, aprobada por Leyni
+**Fecha:** 25/12/2026
+**Basado en:** `requisitos.md` v1.4 (PC-03, §7) y `plan-de-pruebas.md` (CP-17, PA-10)
 
 > **Para el agente:** este documento dice **qué hacer y cómo** en la etapa 7. Léelo completo antes de empezarla y cada vez que trabajes en el diseño. El dueño decide todo lo visual; tú lo implementas, le explicas lo que no es viable y registras cada decisión aquí (§6 y §8). Lo que cambie una función, un requisito o un contrato **no** se resuelve aquí: va como propuesta (`proponer-cambio`).
 >
@@ -45,6 +47,8 @@ La etapa 7 **no empieza** hasta que se cumpla todo esto:
 | Interfaz en español | RNF-10 | Los textos del diseño son los textos reales de la app |
 
 ## 3. Roles
+
+> **Vigente desde el 25/12/2026:** Leyni entrega el Figma, sin importar quién lo haya diseñado, y aprueba cada pantalla. Los agentes no coordinan con el dueño. La cuenta de Figma que se conecte es la de Leyni.
 
 - **El dueño** decide todo lo visual. Diseña en Figma, elige colores, fuentes e íconos, y aprueba cada pantalla.
 - **El agente:**

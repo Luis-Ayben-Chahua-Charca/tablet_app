@@ -1,12 +1,13 @@
 # Requisitos de la app de notas y biblioteca (tablet + PC)
 
-**Estado del documento:** **v1.3, LÍNEA BASE APROBADA** por Leyni (programador del proyecto)
-**Fecha:** 22/11/2026
+> **⛔ Participación del dueño: SUSPENDIDA desde el 25/12/2026, hasta que Leyni avise.** Donde este documento diga que «el dueño» decide, prueba, diseña o aprueba, lo hace **Leyni**. Reglas completas en `AGENTS.md`.
+
+**Estado del documento:** **v1.4, LÍNEA BASE APROBADA** por Leyni
+**Fecha:** 25/12/2026
 **Documentos relacionados (todos en `docs/`):**
 - `arquitectura.md`: cómo se construye (módulos, datos, contratos).
 - `plan-de-pruebas.md`: cómo se verifica.
-- `ritmo-de-trabajo.md`: cómo trabaja el dueño (documento vivo).
-- `guia-git.md`: cómo guardar el trabajo con GitHub Desktop.
+- `ritmo-de-trabajo.md` y `guia-git.md`: guías para el dueño, en pausa.
 
 > **Control de cambios:** todo cambio de requisitos se propone, se evalúa su impacto y se registra en la sección 8 antes de implementarse. Leyni aprueba los cambios.
 
@@ -14,10 +15,10 @@
 
 ## 0. Aclaración de roles
 
-Las reglas para los agentes viven en `CLAUDE.md`, en la raíz del repositorio. Resumen:
-- La idea y la aplicación son del **hermano de Leyni** ("el dueño de la app"). **No es programador.** Trabaja con Claude Code en este repositorio.
-- **Leyni** es el programador y revisor técnico. Aprueba los cambios de requisitos, arquitectura y stack.
-- Los agentes asumen siempre que hablan con el dueño. Solo tratan a alguien como Leyni si lo dice textualmente en la conversación.
+Las reglas para los agentes viven en `AGENTS.md`, en la raíz del repositorio. Resumen:
+- La idea y la aplicación son del **hermano de Leyni** ("el dueño de la app"). Es quien la va a usar. **Su participación en el proyecto está suspendida desde el 25/12/2026, hasta que Leyni avise.**
+- **Leyni** lleva el proyecto: decide el alcance y el diseño, prueba en la tablet, aprueba los cambios de requisitos, arquitectura y stack, y fusiona los PR.
+- Trabajan cinco agentes, cada uno con su directiva en `.claude/agentes/`: Arquitecto, Scrum Master, Codificador alto, Codificador medio y Auditor. Tratan solo con Leyni.
 - Este documento, `arquitectura.md` y `plan-de-pruebas.md` son la **fuente de verdad**. No se cambian sin registrar una propuesta en la sección 8.
 
 ---
@@ -49,7 +50,7 @@ Funciones principales:
 
 **Volumen estimado:** cientos de cuadernos y documentos, miles de páginas (unas 5.000 a 15.000) y varios GB. Detalle en la sección 5.9.
 
-> **Estado:** **Confirmado** = aprobado. **Backlog** = aceptado como idea; se confirma con el dueño al planificar su versión. **Pendiente** = falta decidir.
+> **Estado:** **Confirmado** = aprobado. **Backlog** = aceptado como idea; se confirma con Leyni al planificar su versión. **Pendiente** = falta decidir.
 > **Prioridad (MoSCoW):** **M** = imprescindible, **S** = deseable, **C** = opcional, **W** = fuera de esta etapa.
 
 ---
@@ -343,6 +344,7 @@ Se definen en `plan-de-pruebas.md`.
 | **1.1** | **16/11/2026** | **Cambio de stack:** Flutter → Kotlin + Compose Multiplatform, porque ESET bloquea PowerShell y Flutter depende de él (nuevo RNF-22). Validado en la PC: Android y escritorio compilan y corren. Se actualizan las secciones 4, 5.10, 5.11, 5.12, 5.13 y 7. Los documentos pasan al repositorio (`docs/`) y se agrega `arquitectura.md`. Los requisitos funcionales no cambian. |
 | 1.2 | 17/11/2026 | PC-01 aprobada por Leyni: RF-05 (trazos y bloques de texto en la misma página) pasa del backlog de la v1.x a la v1 (etapa 4). Prioridad S: si se complica, no bloquea el cierre de la v1, que sigue exigiendo RF-04. |
 | 1.3 | 22/11/2026 | Revisión de Leyni: PC-02 aprobada (candado de la vista en la v1). RNF-04 fija su umbral en 2 s (PQ-26). Latencia del lápiz (RNF-03) aceptada para la v1 por comparación con Nebo (PQ-21). PC-03 aprobada: diseño visual como etapa 7 y cierre de la v1, con punto de control `v1.0-funcional`; diseño en Figma con entrega del `.fig` (guía en `docs/etapa-7-diseno.md`). |
+| 1.4 | 25/12/2026 | **Cambio de organización, no de producto.** La participación del dueño queda suspendida hasta que Leyni avise; Leyni asume sus decisiones, pruebas y aprobaciones, y entrega el diseño de Figma de la etapa 7. Se trabaja por sprints con cinco agentes, issues y PR (§0, `AGENTS.md`). Los RF y RNF no cambian. |
 
 **Propuestas de cambio posteriores a la v1.1** (las registran los agentes o Leyni; solo Leyni las aprueba):
 

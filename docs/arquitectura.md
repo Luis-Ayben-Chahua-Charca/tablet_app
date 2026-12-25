@@ -1,12 +1,10 @@
 # Arquitectura de la app de notas y biblioteca
 
-**Versión:** 1.2, aprobada por Leyni
-**Fecha:** 22/11/2026
-**Basado en:** `docs/requisitos.md` v1.1
+**Versión:** 1.3, aprobada por Leyni
+**Fecha:** 25/12/2026
+**Basado en:** `docs/requisitos.md` v1.4
 
 > **Para los agentes:** este documento define **cómo** se construye la app. Los contratos de esta página (entidades, interfaces, formatos) **no se cambian sin una propuesta registrada** en `docs/requisitos.md` §8. Los detalles internos de una implementación sí se pueden ajustar libremente, siempre que respeten el contrato. Si una desviación es dudosa, anótala en `docs/pendientes-a-consultar.md`.
->
-> **Para el dueño:** no hace falta entender todo esto. El agente te lo irá explicando a medida que lleguemos a cada parte.
 
 ---
 
@@ -348,7 +346,7 @@ Se definen como interfaces en `core:domain` y se implementan en `androidMain` y 
   - Lo que depende de Android (por ejemplo, `VACUUM INTO` en el respaldo) lleva además una **prueba instrumentada** que corre en el emulador.
   - La lógica nunca se prueba solo a mano.
 - **Lint:** la regla `PropertyEscape` está **desactivada** en `androidApp`. Daba un falso positivo sobre `local.properties`, que es un archivo local que no se sube al repositorio (PQ-05). `./gradlew build` debe pasar completo, sin excluir tareas.
-- **Commits:** en español, en imperativo, una idea por commit. Ejemplo: `Agrega codificación de trazos con pruebas`.
+- **Commits:** Conventional Commits con la descripción en español y en infinitivo, una idea por commit (`AGENTS.md` §3). Ejemplo: `feat(tinta): agregar la codificación de trazos`. Los anteriores al 25/12/2026 no llevan prefijo.
 - **Versiones de librerías:** solo en `gradle/libs.versions.toml`, con versiones exactas (§11). Añadir una librería nueva requiere anotarla en §11 con su licencia.
 
 ---
@@ -408,3 +406,4 @@ Versiones exactas fijadas el **17/11/2026**, tal como están en `gradle/libs.ver
 | 1.0 | 16/11/2026 | Primera versión aprobada. |
 | 1.1 | 17/11/2026 | Decisiones de Leyni sobre `pendientes-a-consultar.md`: estructura real de módulos (§2, ADR-09); `EntityId` (§3.1, ADR-10); `minSdk = 30` (§2, ADR-11); paquete `app.cuaderno` confirmado (§9); versiones fijadas con Material 3 alfa como provisional (§11); tipos de `color` y `baseWidth` confirmados (§3.3); pruebas de base de datos en `jvmTest` más una prueba en el emulador (§9); respaldo en `core:data` con interfaz de dominio en la etapa 6 (§7); `title_sort` (§3.5, §6, ADR-12); fecha del respaldo en milisegundos (§5.3); `PropertyEscape` desactivada (§9); búsqueda futura con FTS (§6). |
 | 1.2 | 22/11/2026 | Revisión de Leyni: `TextBlockRepository.restore` para deshacer borrados con el mismo id (§7, PQ-25); decodificador JPEG 2000 aprobado para validar en Windows (§8, §11, PQ-27). |
+| 1.3 | 25/12/2026 | Convención de commits: Conventional Commits en español (§9), por el nuevo flujo de issues y PR. Sin cambios de módulos, datos ni contratos. |

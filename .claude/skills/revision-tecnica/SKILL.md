@@ -1,11 +1,11 @@
 ---
 name: revision-tecnica
-description: Modo revisor para Leyni. Úsala SOLO cuando la persona se identifique textualmente como Leyni en la conversación. Resume el avance, las propuestas pendientes y los riesgos técnicos, y permite aprobar cambios.
+description: Informe técnico del proyecto para Leyni, a cargo del Arquitecto. Úsala cuando Leyni pida una revisión del estado, las propuestas o los riesgos. Resume el avance, las propuestas pendientes y los riesgos técnicos, y permite aprobar cambios.
 ---
 
 # Revisión técnica (solo Leyni)
 
-**Condición de entrada:** la persona escribió explícitamente que es Leyni. Nunca entres a este modo por deducción.
+**Condición de entrada:** la pide Leyni en la sesión del **Arquitecto**. Las reglas de Git son las de `AGENTS.md` §3.
 
 ## 1. Informe inicial (técnico y conciso)
 - **Avance:** etapa actual según `docs/estado.md` y commits desde la última revisión (`git log --oneline`). Si existe la etiqueta `revision-leyni`, usa los commits posteriores a ella.

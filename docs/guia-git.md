@@ -1,5 +1,7 @@
 # Guía de Git con GitHub Desktop
 
+> **⛔ Guía en pausa desde el 25/12/2026.** La participación del dueño está suspendida hasta que Leyni avise. El flujo vigente (issue, rama, PR) está en `AGENTS.md` §3.
+
 > Para el dueño de la app. El asistente te dirá **cuándo** guardar y te dará el mensaje ya escrito; esta guía te explica **cómo**.
 
 ## La idea en una frase
