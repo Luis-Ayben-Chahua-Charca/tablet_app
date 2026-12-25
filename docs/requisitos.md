@@ -2,7 +2,7 @@
 
 > **⛔ Participación del dueño: SUSPENDIDA desde el 25/12/2026, hasta que Leyni avise.** Donde este documento diga que «el dueño» decide, prueba, diseña o aprueba, lo hace **Leyni**. Reglas completas en `AGENTS.md`.
 
-**Estado del documento:** **v1.5, LÍNEA BASE APROBADA** por Leyni
+**Estado del documento:** **v1.6, LÍNEA BASE APROBADA** por Leyni
 **Fecha:** 25/12/2026
 **Documentos relacionados (todos en `docs/`):**
 - `arquitectura.md`: cómo se construye (módulos, datos, contratos).
@@ -61,8 +61,12 @@ Funciones principales:
 
 | Versión | Contenido |
 |---|---|
-| **v1: MVP Android** | RF-01, RF-02, RF-03, RF-04, RF-05 (adelantado por PC-01), RF-10, RF-12, RF-16, RF-17, más el candado de la vista (PC-02) y el diseño visual (PC-03, etapa 7). El modelo de datos ya está preparado para sincronizar (RNF-11). |
-| **v1.x: mejoras Android** | RF-11, RF-13, RF-18, RF-26 y RF-27, más el backlog que se priorice (RF-06 a RF-09, RF-14, RF-15, RF-19). |
+| **v1: MVP Android** | RF-01, RF-02, RF-03, RF-04, RF-05 (adelantado por PC-01), RF-10, RF-12, RF-16, RF-17, más el candado de la vista (PC-02), más colores (PC-04) y el diseño visual (PC-03, etapa 7). El modelo de datos ya está preparado para sincronizar (RNF-11). |
+| **v1.1: lienzo común** | RF-29 (mismas herramientas en los tres modos), RF-13 (anotar en los PDF) y los fondos de RF-08. |
+| **v1.2: edición** | RF-30 (selección) y RF-31 (corrección de trazos). |
+| **v1.3: contenido** | RF-32 (imágenes) y RF-33 (Mis figuras). |
+| **v1.4: pizarra** | RF-34 (modo pizarra). |
+| **v1.x: sin versión fijada** | RF-11, RF-18, RF-26 y RF-27, más el backlog que se priorice (RF-06, RF-07, RF-09, RF-14, RF-15, RF-19). |
 | **v2: PC + sincronización** | RF-21 a RF-25, más RF-28 (conversión automática de DOCX, opcional). |
 | **v3: colaboración local** | RF-F1 y RF-F2. |
 | **v4 (hipotética): port a macOS** | Fuera de alcance por ahora. |
@@ -72,23 +76,29 @@ Funciones principales:
 | ID | Requisito | Prior. | Estado |
 |---|---|---|---|
 | RF-01 | Crear, abrir, renombrar y eliminar cuadernos y notas. | M | Confirmado |
-| RF-02 | Escribir **a mano con el lápiz** en la tablet: trazo fluido con presión, grosor y color seleccionables, borrador, deshacer y rehacer. | M | Confirmado |
+| RF-02 | Escribir **a mano con el lápiz** en la tablet: trazo fluido con presión, grosor y color seleccionables, borrador, deshacer y rehacer. Paleta ampliada y un color a elección (`colores.md`, PC-04). | M | Confirmado |
 | RF-03 | **Entrada separada por tipo de dispositivo en la tablet.** Lápiz y teclado escriben. El dedo solo desplaza, hace zoom y cambia de página, **nunca escribe**. Incluye rechazo de palma. | M | Confirmado |
 | RF-04 | Escribir texto con el teclado en bloques de **texto enriquecido**: negrita, cursiva, listas y títulos. | M | Confirmado |
 | RF-05 | Combinar en una misma página trazos a mano y bloques de texto. | S | Confirmado (v1, PC-01) |
 | RF-06 | Organizar en cuadernos y semestres, con etiquetas opcionales. | S | Backlog |
 | RF-07 | Buscar notas por título, por texto escrito con teclado y por el texto reconocido de la escritura a mano. | S | Backlog |
-| RF-08 | **Páginas separadas en tamaño A4.** Agregar, reordenar, duplicar y eliminar páginas. Fondo en blanco, rayado o cuadriculado. | S | Confirmado |
+| RF-08 | **Páginas separadas en tamaño A4.** Agregar, reordenar, duplicar y eliminar páginas. Fondo en blanco, rayado, cuadriculado o **de puntos**, con **color de hoja y de línea** a elección (PC-06). | S | Confirmado (páginas hechas; fondos en la v1.1) |
 | RF-09 | Reconocer la escritura a mano **en la tablet** con Google ML Kit Digital Ink. El texto queda buscable, se puede corregir y se sincroniza a la PC. | C | Confirmado |
+| RF-29 | **Mismas herramientas en los tres modos:** cuaderno, pizarra y documento PDF. Lo que se dibuja, escribe, pega o selecciona funciona igual en los tres. El PDF original no se modifica (sección 5.7). | S | Confirmado (v1.1, PC-05) |
+| RF-30 | **Seleccionar** con un rectángulo o de forma libre. Lo seleccionado se mueve, cambia de tamaño, gira, copia, pega, borra o cambia de color. | S | Confirmado (v1.2, PC-07) |
+| RF-31 | **Corregir trazos:** al dejar quieto el lápiz al final, una línea casi recta se vuelve recta, y una figura casi cerrada se vuelve polígono básico, círculo o elipse. Los umbrales se ajustan con pruebas de uso. | S | Confirmado (v1.2, PC-08) |
+| RF-32 | **Importar imágenes** (JPG, PNG, WebP y AVIF) a la hoja, el PDF o la pizarra. Se reducen al importar para cuidar la memoria. | S | Confirmado (v1.3, PC-09) |
+| RF-33 | **Mis figuras:** guardar una selección con nombre y pegarla en cualquier cuaderno, PDF o pizarra. Cada pegado es una copia independiente. | S | Confirmado (v1.3, PC-10) |
+| RF-34 | **Modo pizarra:** un lienzo muy grande, sin páginas, que se recorre y amplía. Usa los mismos fondos que RF-08 y el candado (PC-02). | S | Confirmado (v1.4, PC-11) |
 
 ### 2.2 Biblioteca
 
 | ID | Requisito | Prior. | Estado |
 |---|---|---|---|
-| RF-10 | Importar **PDF** a la biblioteca. **Es el único formato importable.** | M | Confirmado |
+| RF-10 | Importar **PDF** a la biblioteca. **Es el único formato de documento importable.** Las imágenes se pegan en una hoja, no son documentos (RF-32). | M | Confirmado |
 | RF-11 | **DOCX mediante conversión previa.** Si el usuario intenta importar un DOCX, la app no lo importa y muestra una guía breve para convertirlo a PDF (en Word: Archivo → Guardar como → PDF). En la v2 aplica además RF-28. | S | Confirmado |
 | RF-12 | Leer documentos: pasar páginas, zoom, ir a una página y recordar la última página leída. | M | Confirmado |
-| RF-13 | Anotar sobre los PDF. En la **tablet**, con el lápiz: subrayar, resaltar y escribir al margen. En la **PC**, solo subrayar o resaltar seleccionando texto con el mouse (no funciona en PDF escaneados). Hay una sola copia por documento; por dentro, las anotaciones son una capa (sección 5.7). | S | Confirmado |
+| RF-13 | Anotar sobre los PDF. En la **tablet**, con todas las herramientas del cuaderno (RF-29): escribir, dibujar, subrayar y resaltar en cualquier parte de la página. En la **PC**, solo subrayar o resaltar seleccionando texto con el mouse (no funciona en PDF escaneados). Hay una sola copia por documento; por dentro, las anotaciones son una capa (sección 5.7). | S | Confirmado |
 | RF-14 | Catálogo con portada, título y autor; favoritos y colecciones. | S | Backlog |
 | RF-15 | Buscar en la biblioteca por título y autor. | S | Backlog |
 | RF-26 | **Reimportar una versión nueva** (en PDF) de un documento editado fuera de la app. Opciones: (a) reemplazar conservando las anotaciones, con un aviso de posible desalineación; o (b) importarlo como documento nuevo. | S | Confirmado |
@@ -326,7 +336,7 @@ Se definen en `plan-de-pruebas.md`.
 5. **Biblioteca:** importar y leer PDF (con la guía para DOCX) y recordar la página, más el **prototipo P-1**.
 6. **Respaldo y restauración.** → punto de control: etiqueta `v1.0-funcional` y uso diario en la tablet.
 7. **Diseño visual** (PC-03): guía de estilo, tema único y revisión de todas las pantallas. → **Cierre de la v1** (etiqueta `v1.0`).
-8. **v1.x:** anotaciones, exportar e imprimir (con el prototipo P-2), reimportación y el backlog priorizado.
+8. **v1.x:** v1.1 lienzo común y anotaciones; v1.2 selección y corrección de trazos; v1.3 imágenes y Mis figuras; v1.4 pizarra. Sin versión fijada: exportar e imprimir (con el prototipo P-2), reimportación y el backlog priorizado.
 9. **v2:** app de Windows completa, emparejamiento por QR con TLS (prototipo P-3), sincronización, conflictos y conversión de DOCX opcional.
 10. **v3:** colaboración en red local y manual del hotspot.
 
@@ -346,6 +356,7 @@ Se definen en `plan-de-pruebas.md`.
 | 1.3 | 22/11/2026 | Revisión de Leyni: PC-02 aprobada (candado de la vista en la v1). RNF-04 fija su umbral en 2 s (PQ-26). Latencia del lápiz (RNF-03) aceptada para la v1 por comparación con Nebo (PQ-21). PC-03 aprobada: diseño visual como etapa 7 y cierre de la v1, con punto de control `v1.0-funcional`; diseño en Figma con entrega del `.fig` (guía en `docs/etapa-7-diseno.md`). |
 | 1.4 | 25/12/2026 | **Cambio de organización, no de producto.** La participación del dueño queda suspendida hasta que Leyni avise; Leyni asume sus decisiones, pruebas y aprobaciones, y entrega el diseño de Figma de la etapa 7. Se trabaja por sprints con cinco agentes, issues y PR (§0, `AGENTS.md`). Los RF y RNF no cambian. |
 | 1.5 | 25/12/2026 | **PC-02 precisada por Leyni:** con el candado activado también se bloquean crear, duplicar, mover y eliminar páginas; los cuadros de texto se pueden editar con el dedo; el candado se quita al salir del cuaderno o PDF; y al girar la tablet la hoja se acomoda con el candado activado. Desde ahora, cada función nueva tiene sus reglas y ejemplos en `docs/reglas/`. |
+| 1.6 | 25/12/2026 | **Aprobadas PC-04 a PC-11.** Nuevos RF-29 a RF-34 y ampliados RF-02, RF-08, RF-10 y RF-13. A la v1 solo entran los colores (PC-04). La v1.x se divide en v1.1 a v1.4. |
 
 **Propuestas de cambio posteriores a la v1.1** (las registran los agentes o Leyni; solo Leyni las aprueba):
 
@@ -354,3 +365,11 @@ Se definen en `plan-de-pruebas.md`.
 | PC-01 | 18/11/2026 | **Adelantar RF-05 a la v1:** poder combinar en una misma página los trazos a mano y los bloques de texto enriquecido (cuadros de texto sobre la hoja donde también se dibuja). Hoy RF-05 está en el backlog de la v1.x y la v1 solo pide RF-04 (texto en bloques). | Dueño: quiere escribir texto y dibujar en la misma página. | El modelo de datos ya lo soporta (`TextBlock` con página, posición y ancho; repositorio hecho). Cuesta más que páginas de texto aparte: mover y redimensionar bloques, convivir con los gestos del lápiz y del dedo, y el orden en que se dibujan. Estimado: 2 o 3 sesiones más. Encaja en la etapa 4 de la v1. No contradice otras decisiones, salvo mover RF-05 de «Backlog (S)» a la v1. | **Aprobada (17/11/2026)** |
 | PC-02 | 18/11/2026 | **Botón de candado (bloqueo de la vista)** en el lector de PDF y en los cuadernos. Mientras está activado, la hoja queda «congelada» con el zoom y la posición que tenga en ese momento: el dedo no desplaza, no hace zoom y no cambia de página, y también se bloquean ◀ ▶, «Ir a…», la barra deslizable y «Ajustar». El lápiz sigue escribiendo. Otro toque lo desbloquea. | Dueño: en Nebo tomaba notas y resolvía problemas de matemáticas sobre las hojas de los PDF, y la mano movía la hoja o cambiaba de página sin querer. El candado de Nebo solo bloqueaba el zoom; él quiere que bloquee todo. | Pequeño: un estado «bloqueado» en `InkPageViewModel`/`NotebookPagesViewModel` y en `ReaderViewModel`, que ignora gestos y botones de navegación, con sus pruebas. Estimado: menos de una sesión. No cambia datos, contratos ni librerías. En los cuadernos sirve desde ya (amplía RF-03). En el lector se nota de verdad cuando se pueda escribir sobre el PDF (RF-13, v1.x); hasta entonces solo evita mover la página al leer. Encajaría en la etapa 5 de la v1 (prioridad S) o junto con RF-13 en la v1.x. | **Aprobada (22/11/2026):** en la v1, en los cuadernos y en el lector. **Precisada (25/12/2026):** reglas y ejemplos en `docs/reglas/PC-02-candado-de-la-vista.md`, que mandan sobre este resumen |
 | PC-03 | 22/11/2026 | **Diseño visual de la interfaz como paso final de la v1 (etapa 7).** Alcance cerrado a lo visual: paleta de colores, tipografías, íconos, formas, espaciados y distribución de cada pantalla de la v1; se decide además si entra el modo oscuro (RF-19). **No entran funciones nuevas**: si al diseñar surge una, va como propuesta aparte. Respeta RNF-08 (simple, botones grandes) y RNF-14 (fuentes e íconos con licencia libre), y suma una revisión de contraste (de RNF-16). **Roles:** el dueño decide todo lo visual (bocetos, referencias, herramientas visuales como Material Theme Builder o Figma); el agente lo traduce a un tema único en `shared` (que Windows hereda en la v2), le muestra vistas previas y le avisa de lo que no es viable. **Entregables:** `docs/diseno.md` (guía de estilo), el tema implementado en un solo lugar, todas las pantallas de la v1 revisadas y capturas de antes y después. **Plazo orientativo:** 3 a 5 sesiones; hay margen (unos 4 meses antes de clases), pero las ideas que excedan el plazo pasan a la v1.x. **Punto de control:** antes de empezar, cerrar los ajustes pendientes (PC-02, PQ-25), marcar la etiqueta `v1.0-funcional` e instalar la app en la tablet para usarla a diario mientras se diseña. Al cerrar la etapa 7: etiqueta `v1.0`. **Herramienta y entrega:** el dueño diseña en Figma y entrega el archivo `.fig` (más el enlace al archivo en Figma y una exportación PNG por pantalla); se aplica a todas las pantallas existentes. Si decide no rediseñar una o hacerlo después, se acuerda con el agente si queda pendiente o pasa a otra versión; sin acuerdo, va a `pendientes-a-consultar.md` para Leyni. Proceso, inventario de pantallas y criterios de aceptación: `docs/etapa-7-diseno.md`. | Dueño: quiere cerrar la v1 con la interfaz a su gusto. Leyni eligió la opción C (diseño dentro de la v1, con punto de control previo). | No cambia datos, contratos ni requisitos funcionales. Puede agregar fuentes e íconos (anotarlos en `arquitectura.md` §11 con su licencia). Retrasa el cierre formal de la v1, pero la app ya se usa desde `v1.0-funcional`. | **Aprobada (22/11/2026)** |
+| PC-04 | 25/12/2026 | **Más colores** de lápiz y resaltador, y un color a elección. Tabla actual y propuesta en `docs/colores.md`. | Dueño, transmitido por Leyni. | Amplía RF-02. Pequeño: el color ya se guarda completo en cada trazo, así que no cambia los datos. Versión propuesta: **v1.0, con la paleta final en la etapa 7**. | **Aprobada (25/12/2026)** |
+| PC-05 | 25/12/2026 | **Mismas herramientas en los tres modos:** cuaderno, pizarra y PDF. Todo lo que se dibuja, escribe, pega o selecciona funciona igual en los tres. | Dueño, transmitido por Leyni. | Amplía RF-13, que hoy solo prevé subrayar, resaltar y escribir al margen. Grande: pide un **lienzo común** (ADR nueva) en lugar de guardar las anotaciones aparte. Conviene hacerlo primero: `annotation` nunca se usó en la app, y después habría que convertir datos y repetir cada herramienta. El PDF original sigue intacto (ADR-08). Afecta RF-18, RF-26 y RF-27. Versión propuesta: **v1.1**. | **Aprobada (25/12/2026)** |
+| PC-06 | 25/12/2026 | **Hojas:** en blanco, rayada, cuadriculada y **de puntos**, con **color de hoja y color de línea** a elección, en cuadernos y pizarra. | Dueño, transmitido por Leyni. | Amplía RF-08 (los fondos están confirmados y sin implementar). Mediano: agrega datos a `Page` y pide la primera migración, con datos reales. Sobre una hoja oscura, la tinta negra casi no se ve: hace falta un aviso o colores para hoja oscura. Versión propuesta: **v1.1**. | **Aprobada (25/12/2026)** |
+| PC-07 | 25/12/2026 | **Selección** rectangular y de forma libre. Lo seleccionado se mueve, cambia de tamaño, gira, copia, pega, borra o cambia de color. | Dueño, transmitido por Leyni. | Función nueva. Grande. Los trazos son inmutables (ADR-05): mover equivale a borrar y crear, en un solo paso de deshacer. `androidx.ink` ya trae geometría para la selección libre; se valida con un prototipo. Versión propuesta: **v1.2**. | **Aprobada (25/12/2026)** |
+| PC-08 | 25/12/2026 | **Corrección de trazos:** una línea casi recta se vuelve recta, y una figura casi cerrada se vuelve polígono básico, círculo o elipse. Se activa **al mantener quieto el lápiz al final del trazo**. | Dueño, transmitido por Leyni. | Función nueva. Mediano: cálculo propio, sin librerías, y se guarda como un trazo normal. Corregir siempre, sin esperar, deformaría letras como la «l» o la «t». Versión propuesta: **v1.2**. | **Aprobada (25/12/2026):** el comportamiento queda sujeto a pruebas de usabilidad |
+| PC-09 | 25/12/2026 | **Importar imágenes** (JPG, PNG, WebP y AVIF) a la hoja, el PDF o la pizarra. | Dueño, transmitido por Leyni. | Matiza RF-10: PDF sigue siendo el único formato de **documento**. Mediano o grande: tabla nueva, archivos aparte y cambio del respaldo (los anteriores deben seguir restaurándose). Se reducen al importar para cuidar la memoria. AVIF se convierte al importar, porque no está confirmado que Windows lo abra. Versión propuesta: **v1.3**. | **Aprobada (25/12/2026)** |
+| PC-10 | 25/12/2026 | **Mis figuras** (nombre provisional; pedido como «prefabricados»): guardar una selección con nombre y pegarla en cualquier cuaderno, PDF o pizarra. Cada pegado es una **copia independiente**. | Dueño, transmitido por Leyni. | Función nueva. Mediano: tabla nueva, incluida en el respaldo y en la futura sincronización. Depende de PC-05 y PC-07. Versión propuesta: **v1.3**. | **Aprobada (25/12/2026)** |
+| PC-11 | 25/12/2026 | **Modo pizarra:** un lienzo muy grande, sin páginas, que se recorre y amplía. | Dueño, transmitido por Leyni. | Función nueva, relacionada con RF-F1 (v3). Grande: hay que cargar solo lo que se ve, permitir alejar más que la hoja entera y decidir cómo se exporta e imprime. Necesita un prototipo de rendimiento. El candado (PC-02) también se aplicará. Depende de PC-05. Versión propuesta: **v1.4**. | **Aprobada (25/12/2026)** |

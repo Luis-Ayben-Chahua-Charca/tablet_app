@@ -42,8 +42,9 @@
 - Nada abierto en el código: todo está guardado. Falta guardar el cierre de esta sesión (documentos).
 
 ## Siguiente
-- **Plan por sprints (Leyni, 25/12/2026):** **S0**, organización: directivas, skills, CI, plantillas, tablero e issues. **S1**, cierre funcional: PC-02, PQ-25, PQ-06, PQ-22 y PQ-27, y etiqueta `v1.0-funcional`. **S2**, diseño visual con el Figma que entregue Leyni, y etiqueta `v1.0`. **S3 en adelante**, v1.x; después, v2.
+- **Plan por sprints (Leyni, 25/12/2026):** **S0**, organización: directivas, skills, CI, plantillas, tablero e issues. **S1**, cierre funcional: PC-02, PC-04, PQ-25, PQ-06, PQ-22 y PQ-27, y etiqueta `v1.0-funcional`. **S2**, diseño visual con el Figma que entregue Leyni, y etiqueta `v1.0`. **S3 en adelante**, v1.1 a v1.4 (`requisitos.md` §2.0); después, v2.
 - **Entorno de la PC de Leyni (25/12/2026):** compila, pasa las pruebas y ejecuta la app en Windows y en los emuladores (`docs/entorno.md`). Falta conectar la tablet: medidas en dp, versión instalada y firma.
+- **Nuevas funciones aprobadas (25/12/2026):** PC-04 a PC-11. A la v1 solo entran los colores (PC-04), cuyas reglas faltan escribir. Antes de la v1.1 hay que decidir el lienzo común (PQ-28).
 - **Método de reglas por función (25/12/2026):** `docs/reglas/README.md`. Se estrena con PC-02. Falta la comprobación automática en Gradle, en un issue del S1.
 - **Antes de instalar en la tablet desde la PC de Leyni:** respaldo de la app fuera de la tablet. La versión instalada se firmó en otra PC y Android puede rechazar la actualización (`.claude/agentes/CODIFICADOR.md` §7).
 - **Ajustes aprobados por Leyni el 22/11/2026**, que forman el sprint S1:

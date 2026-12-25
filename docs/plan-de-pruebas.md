@@ -2,8 +2,8 @@
 
 > **⛔ Participación del dueño: SUSPENDIDA desde el 25/12/2026, hasta que Leyni avise.** Donde este documento diga que «el dueño» decide, prueba, diseña o aprueba, lo hace **Leyni**. Reglas completas en `AGENTS.md`.
 
-**Versión:** 1.2
-**Basado en:** `docs/requisitos.md` v1.5 y `docs/arquitectura.md` v1.3
+**Versión:** 1.3
+**Basado en:** `docs/requisitos.md` v1.6 y `docs/arquitectura.md` v1.3
 **Fecha:** 25/12/2026 (v1.1: 16/11/2026)
 
 > **Para los agentes:** este plan es una **guía conceptual**. A medida que se termine cada funcionalidad:
@@ -307,6 +307,7 @@ Toda tarea de construcción y prueba documentada se ejecuta en la PC con ESET us
 | RF-F2 | 7.7, PA-09 |
 | PC-02 (candado de la vista) | Reglas PC-02.R1 a R7 (`docs/reglas/`), CP-19 |
 | PC-03 (diseño visual) | CP-18, PA-10 |
+| PC-04 (colores), RF-29 a RF-34 | Se definen al escribir sus reglas (`docs/reglas/`), antes de programar cada una |
 | RNF-03 | 7.1, P-0 |
 | RNF-04, RNF-17, RNF-18 | 7.2, CS-09, P-1 |
 | RNF-06, RNF-19 | 7.3, CS-05, CS-08, CS-12 |

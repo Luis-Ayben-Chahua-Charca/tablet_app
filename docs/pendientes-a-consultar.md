@@ -8,7 +8,7 @@
 >
 > **Quién lo mantiene:** el agente agrega filas con estado **Abierto**; solo Leyni marca **Decidido** o **Descartado**. Cuando una decisión requiere cambiar código, el agente la implementa y lo anota en la columna "Implementado".
 
-Última actualización: 22/11/2026 (tercera revisión de Leyni).
+Última actualización: 25/12/2026 (PQ-28 a PQ-30).
 
 ---
 
@@ -19,6 +19,9 @@
 | PQ-04b | Ambas | **Compose Material 3 está fijada en una versión alfa (1.12.0-alpha03).** | Leyni pidió fijar las versiones y dejar este punto pendiente hasta que exista una versión estable compatible con Compose Multiplatform 1.12.x. El agente lo revisa al inicio de cada etapa y, cuando haya una estable, propone el cambio. | Abierto (revisar en cada etapa) |
 | PQ-22 | Ambas | **`ComposeInkScreen` es provisional.** La pantalla de línea base (solo Compose) y `InkPrototypeScreen` son del prototipo y se reemplazan al construir la interfaz real de notas. | Aviso: no es una decisión. | Abierto |
 | PQ-18 | Ambas | **Búsqueda de texto (RF-07, RF-15, v1.x):** usar una tabla virtual FTS de SQLite (índice invertido) sobre títulos, bloques de texto y texto reconocido de la escritura a mano. Las anotaciones no se indexan, porque son trazos. | Hay que verificar si el SQLite de Android trae FTS5 o solo FTS4. Se decide al llegar a la búsqueda; **no** se implementa en la v1. | Abierto (v1.x) |
+| PQ-28 | Ambas | **Lienzo común para cuaderno, PDF y pizarra (RF-29, v1.1).** Hoy las anotaciones de los PDF van en la tabla `annotation`, aparte de los trazos, los textos y las páginas. | Sin unificarlos, cada herramienta se programaría dos veces. `annotation` nunca se usó en la app, así que cambiarla ahora no obliga a convertir datos. El Arquitecto propone la ADR antes de la v1.1. | Abierto |
+| PQ-29 | Android | **Rendimiento de la pizarra (RF-34, v1.4):** cargar solo lo visible, tamaño máximo y cómo se exporta e imprime. | Un lienzo muy grande con miles de trazos puede agotar la memoria o perder fluidez (RNF-03). Pide un prototipo con un criterio de éxito escrito antes. | Abierto |
+| PQ-30 | Windows (v2) | **AVIF en Windows (RF-32, v1.3).** No está confirmado que se pueda abrir sin una librería nueva. | Propuesta: convertir la imagen al importarla en la tablet. Falta comprobar la calidad y el tamaño. | Abierto |
 
 ## 2. Decididos
 

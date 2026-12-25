@@ -36,6 +36,7 @@ Al escribir, la mano apoyada mueve la hoja o cambia de página sin querer. El ca
 ## Fuera de alcance
 
 - Escribir sobre el PDF (RF-13, v1.x). Hasta entonces, en el lector solo aplican R1, R2, R6 y R7.
+- El modo pizarra (RF-34, v1.4): usará el candado, y sus reglas se escribirán entonces.
 - Recordar el candado al cerrar la app.
 - El aspecto y el lugar del botón: provisional en el S1, definitivo en la etapa 7.
 
