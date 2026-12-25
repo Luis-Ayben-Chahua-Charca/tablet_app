@@ -64,11 +64,11 @@ El código `S1-04` une este plan con su issue y no cambia, aunque el issue pase 
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | S1-01 | Conectar la tablet: respaldo, firma, medidas y primera instalación | S0 | Codificador alto | 0,25 | 0,75 | **1** | — |
 | S1-02 | CI en GitHub Actions, con el permiso de `gradlew` | S0 | Codificador alto | 0,5 | 0,25 | **0,75** | — |
-| S1-03 | Comprobación automática de reglas en Gradle | `docs/reglas/` | Codificador alto | 0,5 | 0,25 | **0,75** | — |
+| S1-03 | Comprobación automática de reglas en Gradle, y la advertencia de `core:data` | `docs/reglas/` | Codificador alto | 0,5 | 0,25 | **0,75** | — |
 | S1-04 | Candado de la vista en cuadernos y lector | PC-02 | Codificador alto | 0,5 | 0,75 | **1,25** | S1-01 |
 | S1-05 | Paleta ampliada y color a elección (con sus reglas) | PC-04 | Codificador medio | 0,5 | 0,5 | **1** | — |
 | S1-06 | Deshacer el borrado de un texto con `restore` | PQ-25 | Codificador alto | 0,25 | 0,25 | **0,5** | — |
-| S1-07 | Quitar plantilla y prototipos, renombrar la pantalla del cuaderno y corregir 2 advertencias | PQ-06, PQ-22 | Codificador medio | 0,5 | 0,25 | **0,75** | S1-04 |
+| S1-07 | Quitar plantilla y prototipos, renombrar la pantalla del cuaderno y corregir una advertencia | PQ-06, PQ-22 | Codificador medio | 0,5 | 0,25 | **0,75** | S1-04 |
 | S1-08 | Probar los PDF con JPEG 2000 en Windows (no bloquea) | PQ-27 | Codificador alto | 0,5 | 0,25 | **0,75** | — |
 | S1-09 | Revisar la arquitectura con diagramas y cerrar puntos abiertos (incluye la ADR de PQ-28) | `arquitectura.md` | Arquitecto | 1 | 1 | **2** | — |
 | S1-10 | Auditoría, correcciones y etiqueta `v1.0-funcional` | — | Auditor | 0,5 | 0,75 | **1,25** | todos |
