@@ -47,6 +47,8 @@ Es el **primer paso**, antes de leer el código.
 
 ## 6. Pruebas
 
+Las reglas de la función mandan y las pruebas las citan: `docs/reglas/README.md`.
+
 **Una prueba vale si puede fallar:**
 - **Prueba la operación completa**, no su última pieza: deshacer un borrado se prueba desde el ViewModel, no solo llamando a `restore`.
 - **Comprueba que detecta el error:** rompe a propósito la regla nueva importante, mira que la prueba falle y deshaz el cambio.

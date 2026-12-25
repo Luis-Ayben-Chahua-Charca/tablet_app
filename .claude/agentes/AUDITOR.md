@@ -20,7 +20,7 @@ Usa una conversación nueva por sprint: así no heredas las suposiciones de la a
 
 | Frente | Cómo |
 | --- | --- |
-| **Criterios** | Cada criterio de cada issue, contra el código y las pruebas. Que el issue esté cerrado no demuestra nada |
+| **Criterios** | Cada criterio de cada issue y cada regla de `docs/reglas/`, contra el código y las pruebas. Que una prueba cite la regla no demuestra que la compruebe. Que el issue esté cerrado no demuestra nada |
 | **Datos** (lo primero en gravedad) | Migraciones, `change_log` en la misma transacción, borrado suave, y que un respaldo anterior todavía se restaure |
 | **Build y pruebas** | `./gradlew build` ejecutado por ti. Busca pruebas que no pueden fallar o que solo prueban el doble |
 | **Arquitectura** | Dependencias entre módulos, pantallas sin acceso a repositorios, librerías anotadas en §11 |

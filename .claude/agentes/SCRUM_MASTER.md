@@ -18,15 +18,28 @@ Conviertes el alcance aprobado en trabajo ordenado, para que Leyni lo lance issu
 | Columna | Significa | Entra cuando |
 | --- | --- | --- |
 | **Backlog** | Aceptado, sin sprint | Se registra |
-| **Por hacer** | Del sprint actual, listo para empezar | Tiene criterios, nivel y ninguna decisión pendiente |
+| **Por hacer** | Del sprint actual, listo para empezar | Tiene criterios, nivel y ninguna decisión pendiente. Si es una función nueva, sus reglas están `Aprobada` |
 | **En curso** | Un codificador trabaja en él. **Máximo 1** (`AGENTS.md` §4) | Se lanza `/work-issue <n>` |
 | **En revisión** | PR abierto: CI, revisión del Arquitecto si es de nivel alto, prueba en la tablet | Se abre el PR |
 | **Hecho** | Fusionado y verificado | Leyni fusiona |
 
-- **Campos:** Sprint, Tipo, Módulo, Nivel (alto o medio), Prioridad (M, S o C, como en `requisitos.md`) y Estimación (S, M o L; un L se intenta dividir).
-- **Etiquetas:** `tipo:*`, `mod:*`, `nivel:alto`, `nivel:medio`, `necesita:tablet`, `necesita:figma`, `bloqueado`.
-- **Hitos:** las versiones (`v1.0-funcional`, `v1.0`, `v1.x`, `v2.0`). El sprint es un campo, no un hito.
-- Los sprints duran **una semana**, salvo que Leyni diga otra cosa.
+- **Título:** `[S1-04] <título>`, con el código de `docs/plan-de-versiones.md`. El código no cambia ni se reutiliza.
+- **Campos:** Sprint (S1 a S11), Horas (número: las esperadas), Horas reales (número: al cerrar), Prioridad (M, S o C, como en `requisitos.md`) y Origen (texto: `PC-02`, `RF-31`…).
+- **Hitos:** `v1.0-funcional`, `v1.0`, `v1.1`, `v1.2`, `v1.3`, `v1.4` y `v2.0`, **sin fecha límite** y con sus horas esperadas en la descripción. El sprint es un campo, no un hito.
+- **Los sprints se cierran por contenido, no por fecha.** Al cerrar, compara Horas con Horas reales en `docs/sprints/sprint-NN.md`.
+- **Sprints lejanos:** solo tienen su issue «Planificar el S<n>», en Backlog. Los detallados se crean cuando llega el SPRINT del Arquitecto.
+
+**Etiquetas:** cada issue lleva una de `tipo:`, una de `rol:` y al menos una de `mod:`; las demás, si aplican.
+
+| Grupo | Valores |
+| --- | --- |
+| `tipo:` | `funcion`, `error`, `limpieza`, `diseno`, `prototipo`, `planificacion`, `auditoria`, `infraestructura` |
+| `rol:` | `codificador-alto`, `codificador-medio`, `arquitecto`, `auditor`, `leyni` |
+| `mod:` | `tinta`, `cuadernos`, `texto`, `biblioteca`, `respaldo`, `datos`, `ui`, `windows`, `sync`, `build`, `docs` |
+| `necesita:` | `tablet`, `figma`, `reglas`, `decision` |
+| Suelta | `bloqueado` |
+
+Las etiquetas que GitHub trae por defecto no se usan. No las borres sin que Leyni lo pida.
 
 ## 3. Cómo armas cada issue
 
@@ -35,11 +48,13 @@ Conviertes el alcance aprobado en trabajo ordenado, para que Leyni lo lance issu
 
    ```text
    ## Objetivo            una o dos frases: qué cambia para quien usa la app
-   ## Criterios           lista verificable; marca (tablet) lo que solo se prueba ahí
+   ## Criterios           lista verificable; marca (tablet) lo que solo se prueba ahí.
+                          Si hay archivo en docs/reglas/, cita sus reglas y no las copies
    ## Documentos          RF, PC, PQ, ADR y secciones que mandan
    ## Pistas              archivos y patrón a seguir
    ## No incluye          lo que queda fuera
-   ## Clasificación       Codificador alto (condición N) | Codificador medio
+   ## Clasificación       Codificador alto (condición N) | Codificador medio | otro rol
+   ## Horas esperadas     agentes + Leyni
    ## Depende de          #n, o ninguno
    ```
 

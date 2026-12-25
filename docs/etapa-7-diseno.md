@@ -2,9 +2,9 @@
 
 > **⛔ Participación del dueño: SUSPENDIDA desde el 25/12/2026, hasta que Leyni avise.** Donde este documento diga que «el dueño» decide, prueba, diseña o aprueba, lo hace **Leyni**. Reglas completas en `AGENTS.md`.
 
-**Versión:** 1.1, aprobada por Leyni
+**Versión:** 1.3, aprobada por Leyni
 **Fecha:** 25/12/2026
-**Basado en:** `requisitos.md` v1.4 (PC-03, §7) y `plan-de-pruebas.md` (CP-17, PA-10)
+**Basado en:** `requisitos.md` v1.7 (PC-03, §7) y `plan-de-pruebas.md` (CP-18, PA-10)
 
 > **Para el agente:** este documento dice **qué hacer y cómo** en la etapa 7. Léelo completo antes de empezarla y cada vez que trabajes en el diseño. El dueño decide todo lo visual; tú lo implementas, le explicas lo que no es viable y registras cada decisión aquí (§6 y §8). Lo que cambie una función, un requisito o un contrato **no** se resuelve aquí: va como propuesta (`proponer-cambio`).
 >
@@ -124,7 +124,7 @@ Estado al 22/11/2026, según el código. Por cada pantalla, el dueño decide una
 | # | Pantalla | Código | Incluye | Decisión del dueño | Estado |
 |---|---|---|---|---|---|
 | 1 | **Mis cuadernos** | `notebooks/NotebookListScreen.kt` | Lista; crear, renombrar y eliminar (diálogos); acceso a Biblioteca y Respaldo | _pendiente_ | — |
-| 2 | **Cuaderno (hoja)** | `ink/InkScreen.android.kt`, `ink/InkToolbar.kt`, `notebooks/PageNav.kt` | Hoja A4 con tinta; barra de herramientas (lápiz, resaltador, colores, grosores, borrador, deshacer y rehacer); navegación de páginas (nueva, duplicar, eliminar, mover); **candado (PC-02)** | _pendiente_ | — |
+| 2 | **Cuaderno (hoja)** | `ink/InkScreen.android.kt`, `ink/InkToolbar.kt`, `notebooks/PageNav.kt` | Hoja A4 con tinta; barra de herramientas (lápiz, resaltador, colores, grosores, borrador, deshacer y rehacer); navegación de páginas (nueva, duplicar, eliminar, mover); **candado (PC-02)**; paleta ampliada (`colores.md`, PC-04). **La barra debe dejar espacio** para las herramientas de la v1.x: selección, imágenes y Mis figuras | _pendiente_ | — |
 | 3 | **Cuadros de texto** | `text/PageTextBlock.kt`, `text/RichTextToolbar.kt` | Cuadro sobre la hoja; mover y cambiar el ancho; barra de formato; modos Lápiz y Teclado | _pendiente_ | — |
 | 4 | **Biblioteca** | `library/LibraryScreen.kt` | Lista de documentos; importar PDF; eliminar; aviso de DOCX (RF-11) | _pendiente_ | — |
 | 5 | **Lector de PDF** | `library/ReaderScreen.kt` | Página; ◀ ▶; «Ir a…»; barra deslizable; zoom y «Ajustar»; **candado (PC-02)** | _pendiente_ | — |
@@ -156,7 +156,7 @@ El agente lo actualiza en cada sesión de diseño.
 
 ## 9. Criterios de aceptación
 
-**Por pantalla** (prueba CP-17 de `plan-de-pruebas.md`). Una pantalla rediseñada se da por terminada cuando:
+**Por pantalla** (prueba CP-18 de `plan-de-pruebas.md`). Una pantalla rediseñada se da por terminada cuando:
 1. Se ve como su marco de Figma en la tablet real, en vertical y horizontal. Las diferencias están explicadas en §8.
 2. Usa solo valores del tema: no hay colores ni tamaños escritos a mano.
 3. Todo lo que se toca mide al menos 48 × 48 dp.
