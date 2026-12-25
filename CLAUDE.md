@@ -8,6 +8,12 @@ Las reglas comunes (roles, Git, carpeta compartida, mensajes) están en `AGENTS.
 
 @AGENTS.md
 
+## Para ubicarte
+
+- **`STRUCTURE.md`:** qué hay en cada carpeta y qué archivo abrir para cada cambio.
+- **`CONTRIBUTING.md`:** ramas, Conventional Commits, PR y pruebas.
+- **`docs/estado.md`:** dónde estamos y qué sigue.
+
 ## Tu rol
 
 - Leyni lo fija al iniciar la sesión con uno de los mensajes de `.claude/agentes/INICIO.md`. Lee entera tu directiva en `.claude/agentes/` antes de trabajar.

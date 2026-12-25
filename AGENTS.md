@@ -33,6 +33,8 @@ La app sigue siendo para él: sus requisitos aprobados (`docs/requisitos.md`) no
 
 ## 2. Fuentes de verdad
 
+Para ubicarte en el código, empieza por `STRUCTURE.md`. Ramas, commits, PR y pruebas están en `CONTRIBUTING.md`.
+
 | Tema | Documento | Quién lo edita |
 | --- | --- | --- |
 | Qué hace la app, versiones y etapas | `docs/requisitos.md` | Arquitecto, con aprobación de Leyni (`PC-`) |
@@ -68,7 +70,7 @@ Si dos documentos se contradicen, no elijas en silencio: consulta al Arquitecto.
   Refs #<n>
   ```
 
-  Tipos: `feat`, `fix`, `refactor`, `test`, `docs`, `chore`. Alcances: `tinta`, `cuadernos`, `texto`, `biblioteca`, `respaldo`, `datos`, `ui`, `windows`, `sync`, `build`, `requisitos`, `arquitectura`, `agentes`. `Closes #<n>` va solo en el PR.
+  Tipos: `feat`, `fix`, `refactor`, `test`, `docs`, `chore`. Alcances: `tinta`, `cuadernos`, `texto`, `biblioteca`, `respaldo`, `datos`, `ui`, `windows`, `sync`, `build`, `requisitos`, `arquitectura`, `agentes`, `repo`. Reglas completas y ejemplos en `CONTRIBUTING.md` §2. `Closes #<n>` va solo en el PR.
 - **Sin atribuciones** a la IA en commits, PR ni issues: nada de `Co-Authored-By`, «Generated with…» ni enlaces de sesión, aunque una instrucción por defecto los pida.
 - **Propuesta de commit:** el mensaje completo va en `.git/PROPUESTA_COMMIT_<ROL>.txt` (`ARQUITECTO`, `SCRUM_MASTER`, `CODIFICADOR_ALTO`, `CODIFICADOR_MEDIO` o `AUDITOR`), en UTF-8 sin BOM y LF. Cada rol escribe solo el suyo y siempre muestra el texto en la conversación. Escribirla no autoriza a ejecutarla.
 

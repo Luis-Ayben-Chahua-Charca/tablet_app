@@ -8,7 +8,7 @@ argument-hint: "<número del issue> [crear-rama] [sin-git]"
 
 Argumentos: **$ARGUMENTS**. El primero es el número del issue; si falta, pídelo. Responde en **español**, con el estado primero y sin relleno.
 
-Antes de empezar lee `AGENTS.md` y `.claude/agentes/CODIFICADOR.md`. Si algo de este skill los contradice, **ganan ellos**: avisa de la contradicción.
+Antes de empezar lee `AGENTS.md`, `CONTRIBUTING.md` y `.claude/agentes/CODIFICADOR.md`, y ubícate con `STRUCTURE.md`. Si algo de este skill los contradice, **ganan ellos**: avisa de la contradicción.
 
 ## Autorización de Git incluida
 
@@ -117,12 +117,7 @@ git commit -F .git/PROPUESTA_COMMIT_<ROL>.txt
 
 Al terminar los grupos entregas el PR **sin esperar a que Leyni lo pida**:
 
-1. **Cuerpo** en `.git/PR_<n>.md`. Si existe `.github/pull_request_template.md`, usa sus secciones; si no, estas:
-   - **Issue:** `Closes #<n>`, o `Refs #<n>` si es parcial.
-   - **Qué cambia:** una a tres líneas, con el RF, PC o PQ que cumple.
-   - **Cómo se probó:** números reales y lo visto en la tablet.
-   - **No verificado:** lo que falta comprobar, o «nada».
-   - **Lista:** build en verde; pruebas nuevas; matriz de `plan-de-pruebas.md` actualizada; sin datos personales.
+1. **Cuerpo** en `.git/PR_<n>.md`, con todas las secciones de `.github/pull_request_template.md`. Marca solo las casillas que comprobaste y escribe en «No verificado» lo que falte. Si agregaste o moviste archivos, `STRUCTURE.md` va en este mismo PR.
 2. **Comando** para Leyni, en un solo bloque:
 
 ```bash
