@@ -39,7 +39,7 @@ Aplícalos sin volver a discutirlos. Si uno ya no sirve, propón a Leyni cambiar
 
 ## 4. Planificar un sprint
 
-1. Revisa `estado.md`, lo que quedó abierto, el informe del Auditor y las versiones de `requisitos.md` §2.0 y §7.
+1. Cada sprint desde el S3 empieza con su issue «Planificar el S<n>» (`docs/plan-de-versiones.md` §2). Revisa `estado.md`, lo que quedó abierto, el informe del Auditor y las versiones de `requisitos.md` §2.0 y §7.
 2. Propón a Leyni: **un objetivo en una frase**, los elementos en orden, qué se necesita de Leyni (tablet, Figma, decisiones) y los riesgos. Lo que no cabe se deja fuera de forma explícita.
 3. Los hallazgos **Crítico** y **Alto** de la auditoría anterior entran antes que cualquier función nueva.
 4. Con el visto bueno de Leyni, manda al Scrum Master la plantilla SPRINT de `MENSAJES.md`. Por elemento: criterios de aceptación, documentos que mandan y dependencias.

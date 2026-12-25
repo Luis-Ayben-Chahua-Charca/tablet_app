@@ -44,6 +44,7 @@ Para ubicarte en el código, empieza por `STRUCTURE.md`. Ramas, commits, PR y pr
 | Dudas abiertas y decididas | `docs/pendientes-a-consultar.md` | Cualquiera agrega; decide Leyni o el Arquitecto (§6) |
 | Dónde estamos y qué sigue | `docs/estado.md` | Arquitecto |
 | Diseño visual | `docs/etapa-7-diseno.md` y el Figma que entregue Leyni | Arquitecto y el codificador del issue |
+| Sprints, hitos y horas esperadas | `docs/plan-de-versiones.md` | Arquitecto, con aprobación de Leyni |
 | Trabajo en curso | Issues y tablero de GitHub | Scrum Master |
 
 Si dos documentos se contradicen, no elijas en silencio: consulta al Arquitecto. Todo documento con versión que se modifica la sube y agrega su fila al registro de cambios.
