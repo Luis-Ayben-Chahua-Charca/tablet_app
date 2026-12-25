@@ -1,67 +1,74 @@
 # Entorno de desarrollo
 
-> **⛔ Participación del dueño: SUSPENDIDA desde el 25/12/2026, hasta que Leyni avise.** Donde este documento diga que «el dueño» decide, prueba, diseña o aprueba, lo hace **Leyni**. Reglas completas en `AGENTS.md`.
+> **⛔ Participación del dueño: SUSPENDIDA desde el 25/12/2026, hasta que Leyni avise.** Reglas completas en `AGENTS.md`.
 
-> Referencia para el asistente y el dueño. La PC tiene **ESET Endpoint Security, que bloquea PowerShell**: nada de este proyecto puede depender de él (RNF-22).
+> Referencia para Leyni y los agentes. **Nada de este proyecto depende de PowerShell** (RNF-22): los comandos van en Git Bash, aunque en esta PC PowerShell funcione.
 
-## Quién usa qué
+## Qué hace falta
 
-| Herramienta | La usa | Para qué |
+| Herramienta | Para qué | ¿Imprescindible? |
 |---|---|---|
-| **Claude Desktop, pestaña Code** | El dueño | Conversar con el asistente, que lee y escribe el código de esta carpeta |
-| **Android Studio** (con el plugin Kotlin Multiplatform) | El dueño | Ver el código y ejecutar la app con el botón ▶ |
-| **GitHub Desktop** | El dueño | Guardar (commit) y subir (push) el trabajo |
-| **Git para Windows** | Solo el asistente, por debajo | Le da a Claude Code una terminal (Git Bash) que no es PowerShell. **Debe estar instalado**, aunque el dueño nunca lo abra. |
-| SDK de Android (API 36 o 37) y emulador de tablet | Android Studio | Probar sin la tablet |
+| Claude Desktop, pestaña Code | Trabajar con los agentes en `C:\dev\tablet_app` | Sí |
+| Git para Windows | Git Bash, la terminal de los agentes | Sí |
+| JDK 21 en `JAVA_HOME` | Arrancar Gradle. El demonio usa Azul Zulu 21 (`gradle/gradle-daemon-jvm.properties`), que Gradle descarga solo si falta | Sí |
+| SDK de Android: plataforma 37.0, build-tools 36.0.0 y platform-tools | Compilar e instalar | Sí |
+| Emulador e imagen de sistema API 36 | Probar sin la tablet | Sí |
+| GitHub CLI (`gh`) con sesión iniciada | Issues, PR y tablero | Sí |
+| Android Studio Panda 3 Parche 1 (2025.3.3) o posterior, con el plugin Kotlin Multiplatform | Vistas previas de las pantallas y depurar | Para el S1, no. **Para la etapa 7, sí:** sus criterios piden vistas previas |
 
-El dueño **no usa terminales**. Los comandos los ejecuta el asistente.
+`local.properties` lleva `sdk.dir` con la ruta del SDK. Es de cada PC y no se versiona.
 
-## Abrir el proyecto con el asistente
-
-1. Abre **Claude Desktop** y entra en la pestaña **Code**.
-2. Elige la carpeta del proyecto: `D:\dev\Tablet_app`.
-3. Escribe "hola". El asistente sabe por dónde seguir.
-
-**Configuración del asistente**
-- `.claude/settings.json` desactiva la herramienta de PowerShell (`CLAUDE_CODE_USE_POWERSHELL_TOOL=0`) y bloquea los comandos peligrosos de Git.
-- Si el asistente dice que no encuentra Git Bash, crea `.claude/settings.local.json` (no se sube al repositorio) con este contenido:
-  ```json
-  { "env": { "CLAUDE_CODE_GIT_BASH_PATH": "C:\\Program Files\\Git\\bin\\bash.exe" } }
-  ```
-
-## Ejecutar la app (el dueño, desde Android Studio)
-
-- **Abrir el proyecto:** *File → Open* → `D:\dev\Tablet_app`. La primera vez, espera a que termine la sincronización de Gradle (la barra de abajo).
-- **En el emulador o la tablet:** arriba, en el selector de configuraciones, elige la de Android (`composeApp`) y el dispositivo, y pulsa ▶.
-- **En Windows:** elige la configuración de escritorio (`composeApp [desktop]` o similar) y pulsa ▶.
-
-## Comandos (los ejecuta el asistente, en Git Bash)
+## Comandos (Git Bash)
 
 | Acción | Comando |
 |---|---|
 | Compilar todo y ejecutar las pruebas | `./gradlew build` |
-| Solo las pruebas | `./gradlew allTests` |
-| Ejecutar la app de escritorio | `./gradlew :desktopApp:run` |
-| Instalar en el emulador o la tablet conectada (antes, `.claude/agentes/CODIFICADOR.md` §7) | `./gradlew :androidApp:installDebug` |
+| Solo las pruebas de la PC | `./gradlew allTests` |
+| Ejecutar en Windows | `./gradlew :desktopApp:run` |
+| Instalar en el emulador o la tablet (antes, `.claude/agentes/CODIFICADOR.md` §7) | `./gradlew :androidApp:installDebug` |
+| Pruebas instrumentadas, con el emulador como único dispositivo | `./gradlew :core:data:connectedAndroidDeviceTest :shared:connectedAndroidDeviceTest` |
 
-## Crear el proyecto base (etapa 1)
+**Referencia (25/12/2026, commit `c5102a2`):** build completo en 88 s, 477 ejecuciones de prueba sin fallos (293 en la PC y 184 repetidas en Android). App comprobada en Windows y en los dos emuladores.
 
-El repositorio todavía no tiene el código base. Lo crea el dueño, guiado por el asistente:
-1. En **kmp.jetbrains.com**: escribe el nombre del proyecto, marca **Android** y **Desktop** (sin iOS, Web ni Server), con la interfaz compartida, y descarga el ZIP.
-2. Descomprime el ZIP. Dentro hay una carpeta con el nombre del proyecto: copia **su contenido** (no la carpeta) a `D:\dev\Tablet_app`, junto a `CLAUDE.md` y `docs/`.
-3. Si Windows pregunta por reemplazar `.gitignore` o `README.md`, elige **no reemplazar**. El asistente después fusiona lo que haga falta del `.gitignore` del asistente web de JetBrains.
-4. El asistente compila (`./gradlew build`) para comprobar que todo funciona.
-5. El dueño abre el proyecto en Android Studio y ejecuta la versión de escritorio y la de Android con ▶.
-6. Commit en GitHub Desktop: `Agrega proyecto base Kotlin Multiplatform`.
+## Emuladores
 
-## Diseño con Figma (etapa 7)
+| Nombre | Tamaño | Uso |
+|---|---|---|
+| `Tablet_API_36` | 2560 × 1600, 320 ppp (1280 × 800 dp) | Entorno E2 del plan de pruebas |
+| `Medium_Phone_API_36.0` | 1080 × 2400, 420 ppp | Solo como alternativa: la app se diseña para tablet |
 
-- El dueño diseña en **Figma** (cuenta gratuita). El proceso completo, las medidas de los marcos y la convención de entrega (archivo `.fig`, enlace al archivo en Figma y PNG por pantalla, en `docs/diseno/`) están en `docs/etapa-7-diseno.md` §4.
-- **Servidor MCP de Figma** (`https://mcp.figma.com/mcp`): se conecta a Claude Code con la cuenta de Figma del dueño, para que el agente lea el diseño. En el plan gratuito permite unas **20 llamadas al mes**: se reservan para pantallas ya aprobadas. La forma exacta de conectarlo depende de la versión de Claude Desktop; se verifica al llegar a la etapa 7.
-- Las medidas de la tablet en dp las obtiene el agente con la tablet conectada: `adb shell wm size` y `adb shell wm density`.
+Arrancar el de tablet:
+
+```bash
+"$LOCALAPPDATA/Android/Sdk/emulator/emulator.exe" -avd Tablet_API_36
+```
+
+Son de cada PC y no se versionan. No reproducen el lápiz, la palma ni la latencia. El tamaño es genérico: las medidas reales de la Lenovo se anotan en `docs/etapa-7-diseno.md` §4.1.
 
 ## Tablet real
 
-- Activa las opciones de desarrollador: en *Ajustes → Acerca de la tablet*, toca 7 veces "Número de compilación".
-- En *Ajustes → Sistema → Opciones de desarrollador*, activa la **Depuración por USB**.
-- Conéctala por USB y acepta el aviso en la tablet. Aparecerá en el selector de dispositivos de Android Studio.
+1. **Primero, el respaldo:** en la app, **Mis cuadernos → Respaldo → Crear respaldo**, y copiar el archivo fuera de la tablet.
+2. *Ajustes → Acerca de la tablet*: tocar 7 veces «Número de compilación».
+3. *Ajustes → Sistema → Opciones de desarrollador*: activar **Depuración por USB**.
+4. Conectarla por USB y aceptar en la tablet el aviso con la huella de esta PC.
+5. El agente comprueba que `adb devices` diga `device`. Para instalar o actualizar, `.claude/agentes/CODIFICADOR.md` §7.
+
+**Firma de esta PC** (SHA-256 del certificado de depuración): `b9026ec82921ae299e64dcc6182ddb2f8eb024d1e8bc28b4e42dcd98d69acece`. Si la app instalada en la tablet tiene otra, Android rechazará la actualización.
+
+## Diseño con Figma (etapa 7)
+
+- Leyni entrega el diseño, sin importar quién lo haya hecho. El proceso, las medidas de los marcos y la convención de entrega (`.fig`, enlace y PNG por pantalla, en `docs/diseno/`) están en `docs/etapa-7-diseno.md` §4.
+- **Servidor MCP de Figma:** se conecta con la cuenta de Leyni para que el agente lea el diseño. El plan gratuito permite unas **20 llamadas al mes**: se reservan para pantallas ya aprobadas. Se verifica al llegar a la etapa 7.
+
+## Configuración de los agentes
+
+- `.claude/settings.json` desactiva la herramienta de PowerShell y bloquea los comandos peligrosos de Git.
+- Si un agente no encuentra Git Bash, crea `.claude/settings.local.json` (no se sube) con:
+
+  ```json
+  { "env": { "CLAUDE_CODE_GIT_BASH_PATH": "C:\\Program Files\\Git\\bin\\bash.exe" } }
+  ```
+
+## CI (pendiente, en su propio issue)
+
+`ubuntu-latest`, JDK Azul Zulu 21, SDK con `android-37.0` y build-tools 36.0.0, licencias aceptadas, caché de Gradle y límite de 20 minutos; basta `ANDROID_HOME`, sin `local.properties`. **`gradlew` está en Git sin permiso de ejecución:** hay que corregirlo en ese issue o fallará en Linux. Las pruebas instrumentadas quedan fuera del primer workflow.

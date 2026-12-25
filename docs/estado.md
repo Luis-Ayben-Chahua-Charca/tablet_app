@@ -43,6 +43,7 @@
 
 ## Siguiente
 - **Plan por sprints (Leyni, 25/12/2026):** **S0**, organización: directivas, skills, CI, plantillas, tablero e issues. **S1**, cierre funcional: PC-02, PQ-25, PQ-06, PQ-22 y PQ-27, y etiqueta `v1.0-funcional`. **S2**, diseño visual con el Figma que entregue Leyni, y etiqueta `v1.0`. **S3 en adelante**, v1.x; después, v2.
+- **Entorno de la PC de Leyni (25/12/2026):** compila, pasa las pruebas y ejecuta la app en Windows y en los emuladores (`docs/entorno.md`). Falta conectar la tablet: medidas en dp, versión instalada y firma.
 - **Antes de instalar en la tablet desde la PC de Leyni:** respaldo de la app fuera de la tablet. La versión instalada se firmó en otra PC y Android puede rechazar la actualización (`.claude/agentes/CODIFICADOR.md` §7).
 - **Ajustes aprobados por Leyni el 22/11/2026**, que forman el sprint S1:
   1. **PC-02, candado de la vista:** un estado «bloqueado» en `InkPageViewModel`/`NotebookPagesViewModel` y en `ReaderViewModel`. Con el candado activado, el dedo no desplaza, no hace zoom ni cambia de página, y se bloquean ◀ ▶, «Ir a…», la barra deslizable y «Ajustar»; el lápiz sigue escribiendo. Con pruebas en `commonTest` y probado en la tablet.
