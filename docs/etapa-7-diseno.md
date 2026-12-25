@@ -4,7 +4,7 @@
 
 **Versión:** 1.3, aprobada por Leyni
 **Fecha:** 25/12/2026
-**Basado en:** `requisitos.md` v1.6 (PC-03, §7) y `plan-de-pruebas.md` (CP-18, PA-10)
+**Basado en:** `requisitos.md` v1.7 (PC-03, §7) y `plan-de-pruebas.md` (CP-18, PA-10)
 
 > **Para el agente:** este documento dice **qué hacer y cómo** en la etapa 7. Léelo completo antes de empezarla y cada vez que trabajes en el diseño. El dueño decide todo lo visual; tú lo implementas, le explicas lo que no es viable y registras cada decisión aquí (§6 y §8). Lo que cambie una función, un requisito o un contrato **no** se resuelve aquí: va como propuesta (`proponer-cambio`).
 >

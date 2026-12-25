@@ -2,7 +2,7 @@
 
 > **⛔ Participación del dueño: SUSPENDIDA desde el 25/12/2026, hasta que Leyni avise.** Donde este documento diga que «el dueño» decide, prueba, diseña o aprueba, lo hace **Leyni**. Reglas completas en `AGENTS.md`.
 
-**Estado del documento:** **v1.6, LÍNEA BASE APROBADA** por Leyni
+**Estado del documento:** **v1.7, LÍNEA BASE APROBADA** por Leyni
 **Fecha:** 25/12/2026
 **Documentos relacionados (todos en `docs/`):**
 - `arquitectura.md`: cómo se construye (módulos, datos, contratos).
@@ -66,8 +66,8 @@ Funciones principales:
 | **v1.2: edición** | RF-30 (selección) y RF-31 (corrección de trazos). |
 | **v1.3: contenido** | RF-32 (imágenes) y RF-33 (Mis figuras). |
 | **v1.4: pizarra** | RF-34 (modo pizarra). |
-| **v1.x: sin versión fijada** | RF-11, RF-18, RF-26 y RF-27, más el backlog que se priorice (RF-06, RF-07, RF-09, RF-14, RF-15, RF-19). |
-| **v2: PC + sincronización** | RF-21 a RF-25, más RF-28 (conversión automática de DOCX, opcional). |
+| **v1.x: sin versión fijada** | RF-11 y RF-26, más el backlog que se priorice (RF-06, RF-09, RF-14, RF-19). |
+| **v2: PC + sincronización** | RF-21 a RF-25; buscar (RF-07, RF-15), exportar (RF-18) e imprimir (RF-27), también en la tablet; y RF-28 (conversión automática de DOCX, opcional). |
 | **v3: colaboración local** | RF-F1 y RF-F2. |
 | **v4 (hipotética): port a macOS** | Fuera de alcance por ahora. |
 
@@ -336,8 +336,8 @@ Se definen en `plan-de-pruebas.md`.
 5. **Biblioteca:** importar y leer PDF (con la guía para DOCX) y recordar la página, más el **prototipo P-1**.
 6. **Respaldo y restauración.** → punto de control: etiqueta `v1.0-funcional` y uso diario en la tablet.
 7. **Diseño visual** (PC-03): guía de estilo, tema único y revisión de todas las pantallas. → **Cierre de la v1** (etiqueta `v1.0`).
-8. **v1.x:** v1.1 lienzo común y anotaciones; v1.2 selección y corrección de trazos; v1.3 imágenes y Mis figuras; v1.4 pizarra. Sin versión fijada: exportar e imprimir (con el prototipo P-2), reimportación y el backlog priorizado.
-9. **v2:** app de Windows completa, emparejamiento por QR con TLS (prototipo P-3), sincronización, conflictos y conversión de DOCX opcional.
+8. **v1.x:** v1.1 lienzo común y anotaciones; v1.2 selección y corrección de trazos; v1.3 imágenes y Mis figuras; v1.4 pizarra. Sin versión fijada: reimportación y el backlog priorizado. Sprints e issues en `plan-de-versiones.md`.
+9. **v2:** app de Windows completa, búsqueda, exportar e imprimir (con el prototipo P-2), emparejamiento por QR con TLS (prototipo P-3), sincronización, conflictos y conversión de DOCX opcional.
 10. **v3:** colaboración en red local y manual del hotspot.
 
 ---
@@ -357,6 +357,7 @@ Se definen en `plan-de-pruebas.md`.
 | 1.4 | 25/12/2026 | **Cambio de organización, no de producto.** La participación del dueño queda suspendida hasta que Leyni avise; Leyni asume sus decisiones, pruebas y aprobaciones, y entrega el diseño de Figma de la etapa 7. Se trabaja por sprints con cinco agentes, issues y PR (§0, `AGENTS.md`). Los RF y RNF no cambian. |
 | 1.5 | 25/12/2026 | **PC-02 precisada por Leyni:** con el candado activado también se bloquean crear, duplicar, mover y eliminar páginas; los cuadros de texto se pueden editar con el dedo; el candado se quita al salir del cuaderno o PDF; y al girar la tablet la hoja se acomoda con el candado activado. Desde ahora, cada función nueva tiene sus reglas y ejemplos en `docs/reglas/`. |
 | 1.6 | 25/12/2026 | **Aprobadas PC-04 a PC-11.** Nuevos RF-29 a RF-34 y ampliados RF-02, RF-08, RF-10 y RF-13. A la v1 solo entran los colores (PC-04). La v1.x se divide en v1.1 a v1.4. |
+| 1.7 | 25/12/2026 | PC-12 aprobada: RF-07, RF-15, RF-18 y RF-27 pasan a la v2, porque RF-21 los exige en la PC y no tenían versión. |
 
 **Propuestas de cambio posteriores a la v1.1** (las registran los agentes o Leyni; solo Leyni las aprueba):
 
@@ -373,3 +374,4 @@ Se definen en `plan-de-pruebas.md`.
 | PC-09 | 25/12/2026 | **Importar imágenes** (JPG, PNG, WebP y AVIF) a la hoja, el PDF o la pizarra. | Dueño, transmitido por Leyni. | Matiza RF-10: PDF sigue siendo el único formato de **documento**. Mediano o grande: tabla nueva, archivos aparte y cambio del respaldo (los anteriores deben seguir restaurándose). Se reducen al importar para cuidar la memoria. AVIF se convierte al importar, porque no está confirmado que Windows lo abra. Versión propuesta: **v1.3**. | **Aprobada (25/12/2026)** |
 | PC-10 | 25/12/2026 | **Mis figuras** (nombre provisional; pedido como «prefabricados»): guardar una selección con nombre y pegarla en cualquier cuaderno, PDF o pizarra. Cada pegado es una **copia independiente**. | Dueño, transmitido por Leyni. | Función nueva. Mediano: tabla nueva, incluida en el respaldo y en la futura sincronización. Depende de PC-05 y PC-07. Versión propuesta: **v1.3**. | **Aprobada (25/12/2026)** |
 | PC-11 | 25/12/2026 | **Modo pizarra:** un lienzo muy grande, sin páginas, que se recorre y amplía. | Dueño, transmitido por Leyni. | Función nueva, relacionada con RF-F1 (v3). Grande: hay que cargar solo lo que se ve, permitir alejar más que la hoja entera y decidir cómo se exporta e imprime. Necesita un prototipo de rendimiento. El candado (PC-02) también se aplicará. Depende de PC-05. Versión propuesta: **v1.4**. | **Aprobada (25/12/2026)** |
+| PC-12 | 25/12/2026 | **Dar versión a buscar (RF-07, RF-15), exportar (RF-18) e imprimir (RF-27):** la v2, en la PC y en la tablet. | Arquitecto: RF-21 los pide en la PC y ningún sprint los incluía. | Sin cambios de función, solo de versión. Entran en el S8. | **Aprobada (25/12/2026)** |

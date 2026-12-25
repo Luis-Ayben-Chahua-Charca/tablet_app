@@ -119,6 +119,7 @@ Los guardados corren en `AppServices.saveScope`, que vive tanto como la app: as�
 | Documento | Para saber |
 | --- | --- |
 | [`docs/estado.md`](docs/estado.md) | Dónde estamos y qué sigue |
+| [`docs/plan-de-versiones.md`](docs/plan-de-versiones.md) | Sprints, hitos, horas esperadas y trazabilidad |
 | [`docs/requisitos.md`](docs/requisitos.md) | Qué hace la app y en qué versión |
 | [`docs/colores.md`](docs/colores.md) | Colores de lápiz, resaltador y hoja |
 | [`docs/reglas/`](docs/reglas/README.md) | Reglas y ejemplos de cada función, y cómo se escriben |

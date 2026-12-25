@@ -3,7 +3,7 @@
 > **⛔ Participación del dueño: SUSPENDIDA desde el 25/12/2026, hasta que Leyni avise.** Donde este documento diga que «el dueño» decide, prueba, diseña o aprueba, lo hace **Leyni**. Reglas completas en `AGENTS.md`.
 
 **Versión:** 1.3
-**Basado en:** `docs/requisitos.md` v1.6 y `docs/arquitectura.md` v1.3
+**Basado en:** `docs/requisitos.md` v1.7 y `docs/arquitectura.md` v1.3
 **Fecha:** 25/12/2026 (v1.1: 16/11/2026)
 
 > **Para los agentes:** este plan es una **guía conceptual**. A medida que se termine cada funcionalidad:
