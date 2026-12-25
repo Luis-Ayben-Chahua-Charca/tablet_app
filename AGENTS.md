@@ -38,6 +38,7 @@ Para ubicarte en el código, empieza por `STRUCTURE.md`. Ramas, commits, PR y pr
 | Tema | Documento | Quién lo edita |
 | --- | --- | --- |
 | Qué hace la app, versiones y etapas | `docs/requisitos.md` | Arquitecto, con aprobación de Leyni (`PC-`) |
+| Reglas y ejemplos de cada función | `docs/reglas/` | Arquitecto; las aprueba Leyni. El codificador solo cambia el estado a `Implementada` |
 | Módulos, contratos, datos, librerías | `docs/arquitectura.md` | Arquitecto; un codificador, solo lo que le indique una decisión |
 | Cómo se verifica | `docs/plan-de-pruebas.md` | Codificadores: casos y matriz. Arquitecto: lo demás |
 | Dudas abiertas y decididas | `docs/pendientes-a-consultar.md` | Cualquiera agrega; decide Leyni o el Arquitecto (§6) |
@@ -87,7 +88,8 @@ Todas las sesiones trabajan en `C:\dev\tablet_app`, con el mismo índice de Git 
 
 - **Nada de PowerShell** ni scripts `.ps1` (RNF-22). Los comandos y scripts van en Git Bash.
 - **Capas, contratos y modelo de datos** de `docs/arquitectura.md`: UUID, HLC, borrado suave y `change_log` en la misma transacción.
-- **Toda lógica nueva lleva pruebas**, y `./gradlew build` pasa completo antes de decir «listo».
+- **Una función nueva, o una regla que cambia, no se programa** hasta que su archivo de `docs/reglas/` esté `Aprobada`. Nadie cambia una regla aprobada para que pase una prueba: se consulta.
+- **Toda lógica nueva lleva pruebas**, que citan su regla (`// PC-02.R1`), y `./gradlew build` pasa completo antes de decir «listo».
 - **Librerías:** solo las de `arquitectura.md` §11. Otra requiere al Arquitecto y la aprobación de Leyni.
 - **La tablet tiene datos reales.** Nunca `uninstall*`, `pm clear` ni borrar datos de la app. Procedimiento en `CODIFICADOR.md` §7.
 - **El repositorio es público.** Nunca se suben PDF, apuntes, respaldos, capturas con contenido personal, claves, certificados ni `local.properties`. Tampoco se escriben datos personales en issues o PR.
@@ -98,6 +100,7 @@ Todas las sesiones trabajan en `C:\dev\tablet_app`, con el mismo índice de Git 
 | Prefijo | Qué es | Dónde | Quién numera | Quién decide |
 | --- | --- | --- | --- | --- |
 | `PC-` | Cambio de requisitos | `requisitos.md` §8 | Arquitecto | Leyni |
+| `<código>.R<n>` | Regla de una función (`PC-02.R1`) | `docs/reglas/` | Arquitecto | Leyni |
 | `ADR-` | Decisión de arquitectura | `arquitectura.md` §10 | Arquitecto | Arquitecto; Leyni si es irreversible o cambia el stack |
 | `PQ-` | Duda o aviso técnico | `pendientes-a-consultar.md` | Quien la registra | Arquitecto o Leyni |
 | `AUD-S<nn>-<nn>` | Hallazgo de auditoría | `docs/auditorias/` | Auditor | — |

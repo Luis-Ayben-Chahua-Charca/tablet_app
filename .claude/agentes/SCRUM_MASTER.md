@@ -18,7 +18,7 @@ Conviertes el alcance aprobado en trabajo ordenado, para que Leyni lo lance issu
 | Columna | Significa | Entra cuando |
 | --- | --- | --- |
 | **Backlog** | Aceptado, sin sprint | Se registra |
-| **Por hacer** | Del sprint actual, listo para empezar | Tiene criterios, nivel y ninguna decisión pendiente |
+| **Por hacer** | Del sprint actual, listo para empezar | Tiene criterios, nivel y ninguna decisión pendiente. Si es una función nueva, sus reglas están `Aprobada` |
 | **En curso** | Un codificador trabaja en él. **Máximo 1** (`AGENTS.md` §4) | Se lanza `/work-issue <n>` |
 | **En revisión** | PR abierto: CI, revisión del Arquitecto si es de nivel alto, prueba en la tablet | Se abre el PR |
 | **Hecho** | Fusionado y verificado | Leyni fusiona |
@@ -35,7 +35,8 @@ Conviertes el alcance aprobado en trabajo ordenado, para que Leyni lo lance issu
 
    ```text
    ## Objetivo            una o dos frases: qué cambia para quien usa la app
-   ## Criterios           lista verificable; marca (tablet) lo que solo se prueba ahí
+   ## Criterios           lista verificable; marca (tablet) lo que solo se prueba ahí.
+                          Si hay archivo en docs/reglas/, cita sus reglas y no las copies
    ## Documentos          RF, PC, PQ, ADR y secciones que mandan
    ## Pistas              archivos y patrón a seguir
    ## No incluye          lo que queda fuera

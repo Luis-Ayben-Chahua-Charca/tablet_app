@@ -68,8 +68,9 @@ Entrégala **sin modificar archivos**:
 3. **Reparto:** 🟢 lo haces tú · 🟡 lo preparas y lo ejecuta o decide Leyni (prueba en la tablet, GitHub, diseño) · 🔴 corresponde a otro rol.
 4. **Lo que ya existe** y se reutiliza.
 5. **Archivos** (tabla: archivo → módulo → qué cambia) y grupos de commit previstos.
-6. **Cómo se verifica** cada criterio, y cuáles **solo se comprueban en la tablet**.
-7. **Preguntas** y **decisiones internas** que tomarás.
+6. **Reglas** (`docs/reglas/README.md`): el archivo que manda y qué prueba cubrirá cada regla. Si es una función nueva y no está `Aprobada`, detente y manda una CONSULTA al Arquitecto.
+7. **Cómo se verifica** cada criterio, y cuáles **solo se comprueban en la tablet**.
+8. **Preguntas** y **decisiones internas** que tomarás.
 
 ## 4. Preguntas antes de editar
 
@@ -84,7 +85,7 @@ Cada pregunta lleva contexto, opciones y tu recomendación. **Espera la respuest
 1. **Capas** (`arquitectura.md` §2): `core:domain` no conoce Compose ni SQL; `shared` no conoce `core:data`; las pantallas hablan con un ViewModel (`StateFlow` y eventos), nunca con un repositorio. En `androidMain` y `jvmMain`, solo lo que depende de la plataforma.
 2. **Datos:** toda escritura sube `rev` y `updatedAt` (HLC) y deja su fila en `change_log` **en la misma transacción**. Borrado siempre suave. Un cambio del esquema necesita una migración `.sqm` con su prueba: **ya hay datos reales en la tablet**.
 3. **Convenciones** (`arquitectura.md` §9): código en inglés; comentarios, documentos y textos de la interfaz en español. Los textos nuevos van en `composeResources`.
-4. **Pruebas** en `commonTest` (en `jvmTest` las de base de datos). Una prueba vale si puede fallar: `CODIFICADOR.md` §6.
+4. **Pruebas** en `commonTest` (en `jvmTest` las de base de datos). En la lógica, **primero la prueba que falla**, con el comentario de su regla (`// PC-02.R1`), y después el código. Una prueba vale si puede fallar: `CODIFICADOR.md` §6.
 5. **Tamaño:** más de unas 400 líneas de cambio, divide en commits y dilo.
 6. **Alcance:** solo lo que pide el issue. Si aparece otro defecto, no lo arregles aquí: manda un HALLAZGO al Scrum Master.
 
@@ -105,7 +106,7 @@ Cada pregunta lleva contexto, opciones y tu recomendación. **Espera la respuest
 
 ## 7. Entregar por grupos de commit
 
-1. Un cambio lógico por commit, con el formato de `AGENTS.md` §3 y `Refs #<n>` al final. Di qué entra en cada grupo antes de empezar.
+1. Un cambio lógico por commit, con el formato de `AGENTS.md` §3 y `Refs #<n>` al final. Un `fix` lleva antes la línea `Origen-fallo:` (`docs/reglas/README.md`). Di qué entra en cada grupo antes de empezar.
 2. **Con la autorización activa**, ejecuta cada grupo según `git-autorizado`, y haz el push al terminar todos.
 3. **Sin ella**, un grupo a la vez: escribe la propuesta en tu archivo, muéstrala completa y da el comando. No prepares el siguiente hasta que `git log` muestre el anterior.
 

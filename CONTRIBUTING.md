@@ -48,6 +48,7 @@ Refs #<numero-issue>
 - **Encabezado de 72 caracteres** como máximo.
 - **Código y documentación, en commits distintos.** Las pruebas van con el código que prueban.
 - **`Refs #<n>` en la última línea.** Nunca `Closes`, `Fixes` ni `Resolves` en un commit: el issue se cierra desde el PR. Solo se omite si el cambio no tiene issue, y el PR explica por qué.
+- **Un `fix` dice de dónde vino el fallo,** en la línea anterior a `Refs`: `Origen-fallo: requisito_ausente`, `requisito_equivocado`, `codigo` o `entorno` ([qué significa cada uno](docs/reglas/README.md#origen-de-los-fallos)).
 - **Si rompe datos o un formato guardado,** agrega antes de `Refs` una línea `BREAKING CHANGE: <qué se rompe y cómo se migra>`.
 - **Sin atribuciones a la IA:** ni `Co-Authored-By`, ni «Generated with…», ni enlaces de sesión.
 
@@ -105,6 +106,8 @@ Las versiones de las librerías están solo en `gradle/libs.versions.toml`. Una 
 
 ## 7. Cómo agregar una pantalla
 
+**Si es una función nueva, primero sus reglas aprobadas** en [`docs/reglas/`](docs/reglas/README.md).
+
 1. **Contrato.** Si necesita datos nuevos, la interfaz va en `core/domain`. Cambiar un contrato requiere consultar al Arquitecto.
 2. **Datos.** La implementación `Sql…Repository` va en `core/data`, con el cambio y su fila de `change_log` en la misma transacción.
 3. **ViewModel.** `shared/src/commonMain/kotlin/app/cuaderno/<zona>/XxxViewModel.kt`, con un `StateFlow<XxxUiState>` y una función por evento.
@@ -121,6 +124,7 @@ Las versiones de las librerías están solo en `gradle/libs.versions.toml`. Una 
 | Repositorios, base de datos y respaldo | `core/data/src/jvmTest` |
 | Lo que solo existe en Android | `androidDeviceTest`, con un dispositivo conectado |
 
+- Si la función tiene reglas, la prueba cita la suya con un comentario: `// PC-02.R1`. En la lógica, la prueba se escribe antes que el código.
 - La clase se llama `XxxTest`. El nombre del método dice qué se comprueba.
 - **Una prueba vale si puede fallar:** rompe la regla a propósito y mira que la detecte.
 - Actualiza la matriz de `docs/plan-de-pruebas.md` §9.

@@ -28,6 +28,7 @@ Closes #
 - [ ] La rama sale de `main` actualizado y se llama `<tipo>/<issue>-<descripcion>`.
 - [ ] El título sigue Conventional Commits (`CONTRIBUTING.md` §2).
 - [ ] `./gradlew build` pasa completo, sin advertencias nuevas.
+- [ ] Si es una función nueva, sus reglas estaban aprobadas, cada una tiene su prueba y el archivo quedó en `Implementada`.
 - [ ] La lógica nueva tiene pruebas y la matriz de `plan-de-pruebas.md` está al día.
 - [ ] Las pantallas no llaman a repositorios y las dependencias entre módulos se respetan.
 - [ ] Los documentos que describen lo que cambió están actualizados, incluido `STRUCTURE.md` si se agregaron o movieron archivos.
