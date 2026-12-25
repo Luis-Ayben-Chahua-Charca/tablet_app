@@ -1,7 +1,10 @@
 ---
 name: inicio-sesion
-description: Inicio de cada sesión de trabajo con el dueño (después de la primera). Úsala al comenzar una conversación nueva en este repositorio. Recupera dónde quedamos, revisa el estado del código y propone el siguiente paso adaptado a su ritmo.
+description: "SUSPENDIDA, no usar hasta que Leyni avise. Inicio de cada sesión de trabajo con el dueño (después de la primera). Úsala al comenzar una conversación nueva en este repositorio. Recupera dónde quedamos, revisa el estado del código y propone el siguiente paso adaptado a su ritmo."
+disable-model-invocation: true
 ---
+
+> **⛔ SUSPENDIDA desde el 25/12/2026.** Es para trabajar con el dueño, cuya participación está en pausa hasta que Leyni avise (`AGENTS.md`). No la uses.
 
 # Inicio de sesión
 

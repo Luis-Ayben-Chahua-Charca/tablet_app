@@ -1,9 +1,11 @@
 ---
 name: proponer-cambio
-description: Registrar una propuesta de cambio cuando el dueño pide algo que contradice o amplía docs/requisitos.md o docs/arquitectura.md (una función nueva, un cambio de versión o prioridad, otra librería u otra tecnología). No implementa nada: lo deja registrado para que Leyni lo apruebe.
+description: Registrar una propuesta de cambio cuando surge algo que contradice o amplía docs/requisitos.md o docs/arquitectura.md (una función nueva, un cambio de versión o prioridad, otra librería u otra tecnología). No implementa nada: lo deja registrado para que Leyni lo apruebe.
 ---
 
 # Proponer un cambio
+
+> **Desde el 25/12/2026** (`AGENTS.md`): la participación del dueño está suspendida, así que las propuestas salen de Leyni o de un agente. El número `PC-` lo asigna el Arquitecto y **solo Leyni aprueba**. Donde abajo dice «el dueño», léase Leyni.
 
 ## Cuándo aplica
 - El dueño pide una función nueva o distinta de lo escrito.
@@ -29,7 +31,7 @@ description: Registrar una propuesta de cambio cuando el dueño pide algo que co
    - estado: **"Pendiente de revisión (Leyni)"**.
 4. **Avisarle** que queda anotado y que Leyni lo revisará. Mientras tanto, se sigue con la etapa actual.
 5. **No implementar** nada de la propuesta hasta que su estado sea "Aprobada".
-6. Propón un commit con el mensaje `Registra propuesta PC-<n>: <resumen>`.
+6. Propón un commit con el mensaje `docs(requisitos): registrar la propuesta PC-<n>` y el resumen en el cuerpo (formato de `AGENTS.md` §3).
 
 ## Si quien habla se identificó como Leyni
 Puede aprobar o rechazar. Si aprueba:

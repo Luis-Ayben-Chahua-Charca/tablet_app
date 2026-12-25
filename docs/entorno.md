@@ -1,5 +1,7 @@
 # Entorno de desarrollo
 
+> **⛔ Participación del dueño: SUSPENDIDA desde el 25/12/2026, hasta que Leyni avise.** Donde este documento diga que «el dueño» decide, prueba, diseña o aprueba, lo hace **Leyni**. Reglas completas en `AGENTS.md`.
+
 > Referencia para el asistente y el dueño. La PC tiene **ESET Endpoint Security, que bloquea PowerShell**: nada de este proyecto puede depender de él (RNF-22).
 
 ## Quién usa qué
@@ -39,8 +41,8 @@ El dueño **no usa terminales**. Los comandos los ejecuta el asistente.
 |---|---|
 | Compilar todo y ejecutar las pruebas | `./gradlew build` |
 | Solo las pruebas | `./gradlew allTests` |
-| Ejecutar la app de escritorio | `./gradlew :composeApp:run` |
-| Instalar en el emulador o la tablet conectada | `./gradlew :composeApp:installDebug` |
+| Ejecutar la app de escritorio | `./gradlew :desktopApp:run` |
+| Instalar en el emulador o la tablet conectada (antes, `.claude/agentes/CODIFICADOR.md` §7) | `./gradlew :androidApp:installDebug` |
 
 ## Crear el proyecto base (etapa 1)
 

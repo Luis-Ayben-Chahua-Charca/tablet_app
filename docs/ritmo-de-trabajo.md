@@ -1,5 +1,7 @@
 # Ritmo de trabajo del dueño (documento vivo)
 
+> **⛔ Documento en pausa desde el 25/12/2026.** La participación del dueño está suspendida hasta que Leyni avise (`AGENTS.md`). No se actualiza ni se usa para decidir cómo trabajar.
+
 > **Para el agente:** este archivo te dice cómo trabajar con el dueño. Léelo al empezar cada sesión y actualízalo al cerrarla (skill `cierre-sesion`). Anota solo observaciones de trabajo: nada personal ni juicios. El dueño puede leerlo cuando quiera, así que escribe como si te leyera por encima del hombro.
 >
 > **Para el dueño:** aquí el asistente va anotando cómo te gusta trabajar, para adaptarse a ti. Si algo no te parece correcto, díselo y lo corrige.

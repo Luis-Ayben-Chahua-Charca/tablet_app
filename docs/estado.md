@@ -1,10 +1,12 @@
 # Estado del proyecto
 
+> **⛔ Participación del dueño: SUSPENDIDA desde el 25/12/2026, hasta que Leyni avise.** Donde este documento diga que «el dueño» decide, prueba, diseña o aprueba, lo hace **Leyni**. Reglas completas en `AGENTS.md`.
+
 > Lo actualiza el agente al cerrar cada sesión. Es breve: dónde estamos y qué sigue.
 
 **Versión en curso:** v1 (MVP Android)
 **Etapa actual:** 6 terminada (respaldo y restauración, probado con desinstalación). Siguen los ajustes que aprobó Leyni (PC-02 y PQ-25) y luego la etapa 7, diseño visual, que cierra la v1.
-**Última actualización:** 22/11/2026
+**Última actualización:** 25/12/2026 (reorganización en agentes y sprints)
 
 ## Hecho
 - **Etapa 1:** proyecto base KMP (Android + Desktop) corriendo en el emulador y en Windows.
@@ -40,7 +42,9 @@
 - Nada abierto en el código: todo está guardado. Falta guardar el cierre de esta sesión (documentos).
 
 ## Siguiente
-- **Ajustes aprobados por Leyni el 22/11/2026**, en este orden y con un commit por idea (el dueño tiene tiempo: empezar por aquí en la próxima sesión):
+- **Plan por sprints (Leyni, 25/12/2026):** **S0**, organización: directivas, skills, CI, plantillas, tablero e issues. **S1**, cierre funcional: PC-02, PQ-25, PQ-06, PQ-22 y PQ-27, y etiqueta `v1.0-funcional`. **S2**, diseño visual con el Figma que entregue Leyni, y etiqueta `v1.0`. **S3 en adelante**, v1.x; después, v2.
+- **Antes de instalar en la tablet desde la PC de Leyni:** respaldo de la app fuera de la tablet. La versión instalada se firmó en otra PC y Android puede rechazar la actualización (`.claude/agentes/CODIFICADOR.md` §7).
+- **Ajustes aprobados por Leyni el 22/11/2026**, que forman el sprint S1:
   1. **PC-02, candado de la vista:** un estado «bloqueado» en `InkPageViewModel`/`NotebookPagesViewModel` y en `ReaderViewModel`. Con el candado activado, el dedo no desplaza, no hace zoom ni cambia de página, y se bloquean ◀ ▶, «Ir a…», la barra deslizable y «Ajustar»; el lápiz sigue escribiendo. Con pruebas en `commonTest` y probado en la tablet.
   2. **PQ-25:** `TextBlockRepository.restore(id)` (`arquitectura.md` §7), usado al deshacer el borrado de un texto, con su prueba.
   3. **PQ-27 (no bloquea la v1):** probar `jai-imageio-jpeg2000` en `jvmMain`. Antes, revisar el texto de su licencia y anotarlo en PQ-27; después, medir con el libro de 1702 páginas.

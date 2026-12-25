@@ -1,7 +1,10 @@
 ---
 name: primera-sesion
-description: Primera sesión con el dueño de la app. Úsala cuando docs/ritmo-de-trabajo.md diga "Primera sesión: PENDIENTE". Presenta el proyecto, traza la ruta, conoce su forma de trabajar, deja el proyecto base funcionando y logra un primer resultado visible con su primer commit.
+description: "SUSPENDIDA, no usar hasta que Leyni avise. Primera sesión con el dueño de la app. Úsala cuando docs/ritmo-de-trabajo.md diga 'Primera sesión: PENDIENTE'. Presenta el proyecto, traza la ruta, conoce su forma de trabajar, deja el proyecto base funcionando y logra un primer resultado visible con su primer commit."
+disable-model-invocation: true
 ---
+
+> **⛔ SUSPENDIDA desde el 25/12/2026.** Es para trabajar con el dueño, cuya participación está en pausa hasta que Leyni avise (`AGENTS.md`). No la uses.
 
 # Primera sesión: marcar la ruta
 

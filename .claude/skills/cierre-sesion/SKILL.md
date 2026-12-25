@@ -1,7 +1,10 @@
 ---
 name: cierre-sesion
-description: Cierre de una sesión de trabajo con el dueño. Úsala cuando diga que termina por hoy o cuando se alcance un buen punto de cierre. Verifica que todo compila, resume lo hecho, guía el commit en GitHub Desktop y actualiza estado.md y ritmo-de-trabajo.md.
+description: "SUSPENDIDA, no usar hasta que Leyni avise. Cierre de una sesión de trabajo con el dueño. Úsala cuando diga que termina por hoy o cuando se alcance un buen punto de cierre. Verifica que todo compila, resume lo hecho, guía el commit en GitHub Desktop y actualiza estado.md y ritmo-de-trabajo.md."
+disable-model-invocation: true
 ---
+
+> **⛔ SUSPENDIDA desde el 25/12/2026.** Es para trabajar con el dueño, cuya participación está en pausa hasta que Leyni avise (`AGENTS.md`). No la uses.
 
 # Cierre de sesión
 
