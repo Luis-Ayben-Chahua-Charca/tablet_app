@@ -2,9 +2,9 @@
 
 > **⛔ Participación del dueño: SUSPENDIDA desde el 25/12/2026, hasta que Leyni avise.** Donde este documento diga que «el dueño» decide, prueba, diseña o aprueba, lo hace **Leyni**. Reglas completas en `AGENTS.md`.
 
-**Versión:** 1.1, aprobada por Leyni
+**Versión:** 1.2, aprobada por Leyni
 **Fecha:** 25/12/2026
-**Basado en:** `requisitos.md` v1.4 (PC-03, §7) y `plan-de-pruebas.md` (CP-17, PA-10)
+**Basado en:** `requisitos.md` v1.5 (PC-03, §7) y `plan-de-pruebas.md` (CP-18, PA-10)
 
 > **Para el agente:** este documento dice **qué hacer y cómo** en la etapa 7. Léelo completo antes de empezarla y cada vez que trabajes en el diseño. El dueño decide todo lo visual; tú lo implementas, le explicas lo que no es viable y registras cada decisión aquí (§6 y §8). Lo que cambie una función, un requisito o un contrato **no** se resuelve aquí: va como propuesta (`proponer-cambio`).
 >
@@ -156,7 +156,7 @@ El agente lo actualiza en cada sesión de diseño.
 
 ## 9. Criterios de aceptación
 
-**Por pantalla** (prueba CP-17 de `plan-de-pruebas.md`). Una pantalla rediseñada se da por terminada cuando:
+**Por pantalla** (prueba CP-18 de `plan-de-pruebas.md`). Una pantalla rediseñada se da por terminada cuando:
 1. Se ve como su marco de Figma en la tablet real, en vertical y horizontal. Las diferencias están explicadas en §8.
 2. Usa solo valores del tema: no hay colores ni tamaños escritos a mano.
 3. Todo lo que se toca mide al menos 48 × 48 dp.

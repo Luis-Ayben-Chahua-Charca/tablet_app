@@ -2,9 +2,9 @@
 
 > **⛔ Participación del dueño: SUSPENDIDA desde el 25/12/2026, hasta que Leyni avise.** Donde este documento diga que «el dueño» decide, prueba, diseña o aprueba, lo hace **Leyni**. Reglas completas en `AGENTS.md`.
 
-**Versión:** 1.1
-**Basado en:** `docs/requisitos.md` v1.1 y `docs/arquitectura.md` v1.0
-**Fecha:** 16/11/2026
+**Versión:** 1.2
+**Basado en:** `docs/requisitos.md` v1.5 y `docs/arquitectura.md` v1.3
+**Fecha:** 25/12/2026 (v1.1: 16/11/2026)
 
 > **Para los agentes:** este plan es una **guía conceptual**. A medida que se termine cada funcionalidad:
 > 1. convierte sus casos (CP-xx) en pruebas concretas (código en `commonTest`, `androidInstrumentedTest` o `desktopTest`, o un guion manual en `docs/pruebas-manuales/`);
@@ -124,8 +124,9 @@
 | CP-14 | RF-18, RF-27 | Exportar e imprimir una nota A4 y un PDF anotado desde Android y Windows; elegir el rango y las copias | Se abre el diálogo nativo y el resultado coincide con lo que se ve en pantalla. |
 | CP-15 | RF-27 | Imprimir un documento de 500 páginas | No se agota la memoria y se muestra el progreso. |
 | CP-16 | RF-28, RNF-21 | En la PC con LibreOffice, importar los DOCX de prueba y seguir usando la app mientras convierte; repetir con el dañado y con uno que supere el tiempo máximo | PDF fiel. **La interfaz no se congela** (medir con el profiler de Android Studio o con el contador de cuadros). Los errores se cancelan y muestran la guía. **Si falla la fluidez, RF-28 se descarta.** |
-| CP-17 | PC-03, RNF-08, RNF-09 | Por cada pantalla rediseñada en la etapa 7: compararla con su marco de Figma en la tablet real (vertical y horizontal); medir los elementos táctiles; revisar el contraste con una herramienta de contraste sobre los colores del tema; repetir el uso normal de la pantalla | Coincide con el diseño (diferencias explicadas en `docs/etapa-7-diseno.md` §8); solo usa valores del tema; todo lo táctil mide ≥ 48 × 48 dp; contraste ≥ 4,5:1 en texto normal y ≥ 3:1 en texto grande e íconos; el comportamiento no cambió y las pruebas existentes pasan; el dueño la aprueba. |
+| CP-18 | PC-03, RNF-08, RNF-09 | Por cada pantalla rediseñada en la etapa 7: compararla con su marco de Figma en la tablet real (vertical y horizontal); medir los elementos táctiles; revisar el contraste con una herramienta de contraste sobre los colores del tema; repetir el uso normal de la pantalla | Coincide con el diseño (diferencias explicadas en `docs/etapa-7-diseno.md` §8); solo usa valores del tema; todo lo táctil mide ≥ 48 × 48 dp; contraste ≥ 4,5:1 en texto normal y ≥ 3:1 en texto grande e íconos; el comportamiento no cambió y las pruebas existentes pasan; el dueño la aprueba. |
 | CP-17 | RF-05 | En una página con trazos: agregar textos, escribir con el teclado y a mano (modo Lápiz), moverlos y cambiar su ancho; eliminar uno y deshacer; «Borrar trazos» y «Borrar textos»; cambiar de página y reabrir la app | Los textos no se enciman al crearlos, el lápiz escribe tinta encima de los que no se editan, el dedo nunca escribe y todo persiste. Deshacer sigue el orden de trazos y textos. |
+| CP-19 | PC-02, RF-03 | En la tablet, con el candado activado y la hoja al 200 %: escribir con la palma apoyada, borrar, deshacer y rehacer; deslizar uno y dos dedos; abrir un cuadro de texto con el dedo y escribir; girar la tablet; salir y volver a entrar. Repetir en el lector lo que aplique | La vista no se mueve ni cambia de página, el lápiz y los textos funcionan, y se cumplen los ejemplos de `docs/reglas/PC-02-candado-de-la-vista.md` |
 
 **Casos unitarios obligatorios de la etapa 2** (base de todo lo demás):
 
@@ -304,7 +305,8 @@ Toda tarea de construcción y prueba documentada se ejecuta en la PC con ESET us
 | RF-28 | CP-16, CS-19, PA-08 |
 | RF-F1 | PA-09 |
 | RF-F2 | 7.7, PA-09 |
-| PC-03 (diseño visual) | CP-17, PA-10 |
+| PC-02 (candado de la vista) | Reglas PC-02.R1 a R7 (`docs/reglas/`), CP-19 |
+| PC-03 (diseño visual) | CP-18, PA-10 |
 | RNF-03 | 7.1, P-0 |
 | RNF-04, RNF-17, RNF-18 | 7.2, CS-09, P-1 |
 | RNF-06, RNF-19 | 7.3, CS-05, CS-08, CS-12 |
