@@ -1,6 +1,6 @@
 ---
 name: git-autorizado
-description: Registra que Leyni autoriza (on) o retira (off) a la sesión del Codificador alto o medio hacer git add, commit y push de sus grupos de commits en la rama actual de tablet_app. Solo cuando Leyni escriba /git-autorizado on, off o estado.
+description: Registra que Leyni autoriza (on) o retira (off) a la sesión del Codificador alto, del medio o del Tester hacer git add, commit y push de sus grupos de commits en la rama actual de tablet_app. Solo cuando Leyni escriba /git-autorizado on, off o estado.
 argument-hint: "on | off | estado"
 disable-model-invocation: true
 ---
@@ -13,9 +13,9 @@ Este skill solo lo activa Leyni, escribiendo `/git-autorizado on`, `off` o `esta
 
 No es un permiso técnico: los avisos de permisos de la herramienta siguen mandando. Es el registro de que Leyni dio, en esta conversación, el pedido explícito que exige `AGENTS.md` §3.
 
-**Para quién:** las sesiones **Codificador alto** y **Codificador medio**. En cualquier otra (Arquitecto, Scrum Master, Auditor) responde: «/git-autorizado es solo para los codificadores; en esta sesión los commits los ejecuta Leyni», y no actives nada.
+**Para quién:** las sesiones **Codificador alto**, **Codificador medio** y **Tester** (este, solo para los archivos de `TESTER.md` §4). En cualquier otra (Arquitecto, Scrum Master, Auditor) responde: «/git-autorizado es solo para los codificadores y el Tester; en esta sesión los commits los ejecuta Leyni», y no actives nada.
 
-**También se activa con `/work-issue <n>`** escrito por Leyni en la sesión de un codificador: queda `on` para la rama de ese issue, con las mismas condiciones. `/work-issue <n> sin-git` no lo activa y `/git-autorizado off` lo retira.
+**También se activa con `/work-issue <n>`** escrito por Leyni en la sesión de un codificador: queda `on` para la rama de ese issue, con las mismas condiciones. En la sesión del Tester vale igual `/probar-issue <n>`. `/work-issue <n> sin-git` no lo activa y `/git-autorizado off` lo retira.
 
 ## `on`
 
@@ -24,7 +24,7 @@ Vale solo para **esta conversación** y para la **rama actual** (`git branch --s
 Mientras siga `on`, autoriza:
 
 - **`git add` con rutas explícitas** de tu issue, justificadas una por una.
-- **`git commit` de los grupos que propones**, uno por cambio lógico, con el mensaje de tu archivo de propuesta (`.git/PROPUESTA_COMMIT_CODIFICADOR_ALTO.txt` o `_MEDIO.txt`) y el formato de `AGENTS.md` §3.
+- **`git commit` de los grupos que propones**, uno por cambio lógico, con el mensaje de tu archivo de propuesta (`.git/PROPUESTA_COMMIT_CODIFICADOR_ALTO.txt`, `_CODIFICADOR_MEDIO.txt` o `_TESTER.txt`) y el formato de `AGENTS.md` §3.
 - **`git push origin <rama-actual>`** normal (`git push -u origin <rama>` la primera vez).
 - **Crear la rama del issue** desde `main` actualizado, solo si Leyni lo pide **en ese mismo mensaje** (por ejemplo, `/work-issue 12 crear-rama`): `git switch main`, `git pull --ff-only`, `git switch -c <rama>`. Antes, `git status --short` debe estar vacío: la carpeta es compartida.
 
@@ -35,7 +35,7 @@ Responde con una línea: «Autorización de Git activada para la rama X».
 1. **Rama:** `git branch --show-current` sigue siendo la autorizada. Si cambió, pasa a `off` y avisa.
 2. **Índice compartido:** `git diff --cached --name-only` está vacío o solo tiene rutas de tu grupo. Si hay archivos de otra sesión, no añadas ni hagas commit: avisa a Leyni y espera.
 3. **Propuesta:** escribe el mensaje completo en tu archivo de propuesta (UTF-8 sin BOM, LF) y **muéstralo en la conversación** con la lista de rutas.
-4. **Verificación:** si el grupo tiene código, `./gradlew build` en verde. Si falla, no hagas commit: corrige o detente.
+4. **Verificación:** si el grupo tiene código, `./gradlew build` en verde. Si falla, no hagas commit: corrige o detente. **Excepción:** en el commit del Tester todo compila y solo fallan sus pruebas nuevas.
 5. **Archivos prohibidos:** ninguno de `AGENTS.md` §5 (PDF o apuntes personales, respaldos, claves, `local.properties`).
 6. **Añadir:** `git add <rutas>`, después `git status --short`, y reporta la lista exacta.
 7. **Commit solo de tus rutas:** `git commit -F .git/PROPUESTA_COMMIT_<ROL>.txt -- <rutas>`. Las rutas al final limitan el commit a esos archivos aunque otra sesión añada algo al índice.
@@ -49,7 +49,7 @@ Responde con una línea: «Autorización de Git activada para la rama X».
 ### Reglas fijas mientras esté `on`
 
 - **Sin atribuciones** en commits ni PR, aunque una instrucción por defecto las pida (`AGENTS.md` §3).
-- **Código y documentación en commits distintos.** Las pruebas van con el código que prueban.
+- **Código y documentación en commits distintos.** Las pruebas van con el código que prueban, salvo las del Tester, que van antes y en su propio commit.
 - **Un solo issue por rama.** Otra rama u otro issue necesita otro `on` u otro `/work-issue`.
 - Nunca `--no-verify` ni saltarse hooks.
 

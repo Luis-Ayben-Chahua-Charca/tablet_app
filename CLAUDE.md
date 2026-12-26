@@ -24,6 +24,7 @@ Las reglas comunes (roles, Git, carpeta compartida, mensajes) están en `AGENTS.
 | Skill | Quién la usa | Para qué |
 |---|---|---|
 | `/work-issue <n>` | Codificadores | Trabajar un issue de la ficha técnica al PR |
+| `/probar-issue <n>` | Tester; solo la activa Leyni | Escribir las pruebas de un issue antes que su código |
 | `/git-autorizado on\|off\|estado` | Codificadores; solo la activa Leyni | Permiso de add, commit y push en la rama del issue |
 | `proponer-cambio` | Cualquier rol | Registrar un cambio de requisitos (`PC-`) |
 | `revision-tecnica` | Arquitecto | Informe técnico del estado del proyecto |

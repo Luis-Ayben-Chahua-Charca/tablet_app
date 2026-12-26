@@ -48,7 +48,7 @@ git pull --ff-only
 git switch -c <tipo>/<n>-<descripcion-corta>
 ```
 
-`<tipo>` es `feat`, `fix`, `refactor`, `test`, `docs` o `chore`. La descripción va en minúsculas, sin tildes ni `ñ`, con guiones: `feat/12-candado-vista`. Recuerda a Leyni mover la tarjeta a **En curso**.
+`<tipo>` es `feat`, `fix`, `refactor`, `test`, `docs` o `chore`. La descripción va en minúsculas, sin tildes ni `ñ`, con guiones: `feat/12-candado-vista`. Recuerda a Leyni mover la tarjeta a **In Progress**.
 
 ## 2. Reconocimiento (solo lectura)
 
@@ -80,12 +80,19 @@ Entrégala **sin modificar archivos**:
 
 Cada pregunta lleva contexto, opciones y tu recomendación. **Espera la respuesta** de lo que bloquee. Si la ficha no tiene preguntas, basta con que Leyni diga «adelante».
 
+## 4b. Turno del Tester (solo con la etiqueta `necesita:tester`)
+
+1. Con la ficha aprobada, escribe `.git/PRUEBAS_<n>.md`: nombres y firmas de lo que crearás, archivos y qué regla cubre cada pieza.
+2. **Detente sin editar código** y dile a Leyni que escriba `/probar-issue <n>` en la sesión Tester.
+3. Continúa cuando llegue el AVISO del Tester, después de comprobar su commit con `git log -1 --stat`. Tu autorización de Git sigue vigente: es la misma rama.
+4. Programa hasta que sus pruebas pasen, sin editarlas (`CODIFICADOR.md` §6).
+
 ## 5. Implementar
 
 1. **Capas** (`arquitectura.md` §2): `core:domain` no conoce Compose ni SQL; `shared` no conoce `core:data`; las pantallas hablan con un ViewModel (`StateFlow` y eventos), nunca con un repositorio. En `androidMain` y `jvmMain`, solo lo que depende de la plataforma.
 2. **Datos:** toda escritura sube `rev` y `updatedAt` (HLC) y deja su fila en `change_log` **en la misma transacción**. Borrado siempre suave. Un cambio del esquema necesita una migración `.sqm` con su prueba: **ya hay datos reales en la tablet**.
 3. **Convenciones** (`arquitectura.md` §9): código en inglés; comentarios, documentos y textos de la interfaz en español. Los textos nuevos van en `composeResources`.
-4. **Pruebas** en `commonTest` (en `jvmTest` las de base de datos). En la lógica, **primero la prueba que falla**, con el comentario de su regla (`// PC-02.R1`), y después el código. Una prueba vale si puede fallar: `CODIFICADOR.md` §6.
+4. **Pruebas** en `commonTest` (en `jvmTest` las de base de datos). En la lógica, **primero la prueba que falla** (con `necesita:tester`, ya la escribió el Tester), con el comentario de su regla (`// PC-02.R1`), y después el código. Una prueba vale si puede fallar: `CODIFICADOR.md` §6.
 5. **Tamaño:** más de unas 400 líneas de cambio, divide en commits y dilo.
 6. **Alcance:** solo lo que pide el issue. Si aparece otro defecto, no lo arregles aquí: manda un HALLAZGO al Scrum Master.
 
@@ -100,6 +107,12 @@ Cada pregunta lleva contexto, opciones y tu recomendación. **Espera la respuest
 ## 6. Verificar
 
 - `./gradlew build` completo y en verde. Reporta la salida real y cuántas pruebas corrieron.
+- **Pruebas del Tester sin cambios.** Este comando debe salir vacío; lista los commits que tocaron un `*ReglasTest.kt` sin la línea `Rol: tester`. Revisa también que no hayas cambiado los falsos que usan:
+
+```bash
+git log origin/main..HEAD --invert-grep --grep='^Rol: tester$' --format='%h %s' -- '*ReglasTest.kt'
+```
+
 - Si toca la tinta o el respaldo en Android, las instrumentadas: `./gradlew :shared:connectedAndroidDeviceTest` o `./gradlew :core:data:connectedAndroidDeviceTest`, con un dispositivo conectado.
 - Si cambia algo que se ve o se toca, se prueba en la **tablet real**, siguiendo `CODIFICADOR.md` §7. **Nunca desinstales la app ni borres sus datos.** Entrega a Leyni los pasos numerados y qué debería ver.
 - Lo que no pudiste comprobar: «No verificado: <qué>».

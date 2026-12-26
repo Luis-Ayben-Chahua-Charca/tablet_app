@@ -31,8 +31,9 @@ Los requisitos anteriores no se convierten. Se escriben sus reglas cuando se vue
 
 1. **El Arquitecto** escribe las reglas y los ejemplos, y reúne las preguntas.
 2. **Leyni** responde: «si esto se cumple tal cual, ¿me sirve?».
-3. **El codificador** escribe primero la prueba que falla, en lo que sea lógica, y después el código. En lo visual y en el lápiz no se exige ese orden. Al terminar cambia el estado a `Implementada` en el mismo PR.
-4. **Si una regla está mal,** se detiene y consulta. No se cambia una regla aprobada para que pase una prueba.
+3. **El Tester** escribe las pruebas de esas reglas antes que el código, en los issues con `necesita:tester` (`.claude/agentes/TESTER.md`). En los demás, la prueba que falla la escribe el codificador.
+4. **El codificador** programa hasta que pasen, sin cambiar las del Tester. En lo visual y en el lápiz no se exige ese orden. Al terminar cambia el estado a `Implementada` en el mismo PR.
+5. **Si una regla está mal,** se detiene y consulta. No se cambia una regla aprobada para que pase una prueba.
 
 ## Cómo cita una prueba su regla
 

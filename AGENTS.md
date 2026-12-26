@@ -25,6 +25,7 @@ La app sigue siendo para él: sus requisitos aprobados (`docs/requisitos.md`) no
 | **Scrum Master** | Sonnet, medio | `SCRUM_MASTER.md` | Sprints, hitos, issues y tablero Kanban | Decidir arquitectura o alcance |
 | **Codificador alto** | Opus, alto | `CODIFICADOR.md` | Issues transversales o de riesgo | Decidir arquitectura sin consultar |
 | **Codificador medio** | Sonnet, medio | `CODIFICADOR.md` | Issues que siguen un patrón existente | Lo que le toca al alto |
+| **Tester** | Opus, alto | `TESTER.md` | Escribir las pruebas de las reglas antes que el código, en los issues con `necesita:tester` | Implementar la función, cambiar reglas |
 | **Auditor** | Opus, alto | `AUDITOR.md` | Revisar el producto al cerrar cada sprint | Corregir lo que encuentra |
 
 - **El rol lo fija Leyni** al iniciar la sesión, con los mensajes de `.claude/agentes/INICIO.md`. Si nadie lo indica, **pregunta el rol y no edites nada**.
@@ -55,7 +56,7 @@ Si dos documentos se contradicen, no elijas en silencio: consulta al Arquitecto.
 | --- | --- |
 | Leer: `git status`, `diff`, `log`, `show`, `fetch`; `gh issue view/list`, `gh pr view/diff/list` | Libre |
 | `git add` de **rutas explícitas** de tu tarea, en la rama del issue | Permitido. Nunca `.`, `-A`, `--all`, `-u`, `*` ni carpetas enteras |
-| `git commit` y `git push` en la rama del issue | Solo Leyni, o un codificador con `/git-autorizado on` o `/work-issue <n>` |
+| `git commit` y `git push` en la rama del issue | Solo Leyni, un codificador con `/git-autorizado on` o `/work-issue <n>`, o el Tester con `/probar-issue <n>` |
 | Crear o cambiar de rama, merge, `pull`, etiquetas | Solo si Leyni lo pide en ese mensaje |
 | Crear, editar, comentar, cerrar o fusionar issues y PR; tocar el tablero | Solo Leyni, o si lo pide en ese mensaje |
 | `push --force`, `reset --hard`, `rebase`, `clean`; commits o push en `main` | **Nunca** |
@@ -74,13 +75,13 @@ Si dos documentos se contradicen, no elijas en silencio: consulta al Arquitecto.
 
   Tipos: `feat`, `fix`, `refactor`, `test`, `docs`, `chore`. Alcances: `tinta`, `cuadernos`, `texto`, `biblioteca`, `respaldo`, `datos`, `ui`, `windows`, `sync`, `build`, `requisitos`, `arquitectura`, `agentes`, `repo`. Reglas completas y ejemplos en `CONTRIBUTING.md` §2. `Closes #<n>` va solo en el PR.
 - **Sin atribuciones** a la IA en commits, PR ni issues: nada de `Co-Authored-By`, «Generated with…» ni enlaces de sesión, aunque una instrucción por defecto los pida.
-- **Propuesta de commit:** el mensaje completo va en `.git/PROPUESTA_COMMIT_<ROL>.txt` (`ARQUITECTO`, `SCRUM_MASTER`, `CODIFICADOR_ALTO`, `CODIFICADOR_MEDIO` o `AUDITOR`), en UTF-8 sin BOM y LF. Cada rol escribe solo el suyo y siempre muestra el texto en la conversación. Escribirla no autoriza a ejecutarla.
+- **Propuesta de commit:** el mensaje completo va en `.git/PROPUESTA_COMMIT_<ROL>.txt` (`ARQUITECTO`, `SCRUM_MASTER`, `CODIFICADOR_ALTO`, `CODIFICADOR_MEDIO`, `TESTER` o `AUDITOR`), en UTF-8 sin BOM y LF. Cada rol escribe solo el suyo y siempre muestra el texto en la conversación. Escribirla no autoriza a ejecutarla.
 
 ## 4. Carpeta compartida
 
 Todas las sesiones trabajan en `C:\dev\tablet_app`, con el mismo índice de Git y el mismo Gradle.
 
-- **Una sola rama de trabajo a la vez:** mientras un codificador tiene un issue en curso, el otro no empieza el suyo. No se crean worktrees ni copias salvo que Leyni lo pida.
+- **Una sola rama de trabajo a la vez:** mientras un codificador tiene un issue en curso, el otro no empieza el suyo. El Tester trabaja en esa misma rama, **por turnos** (`TESTER.md` §3). No se crean worktrees ni copias salvo que Leyni lo pida.
 - **Antes de editar:** `git branch --show-current` y `git status --short`. Si hay cambios que no son tuyos, no los pises ni los descartes: avisa.
 - **Antes de `git add`:** `git diff --cached --name-only`. Si hay archivos de otra sesión, no añadas nada.
 - **Una compilación a la vez.** Si Gradle está ocupado, espera; no borres `build/` ni `.gradle/`.
@@ -90,7 +91,7 @@ Todas las sesiones trabajan en `C:\dev\tablet_app`, con el mismo índice de Git 
 - **Nada de PowerShell** ni scripts `.ps1` (RNF-22). Los comandos y scripts van en Git Bash.
 - **Capas, contratos y modelo de datos** de `docs/arquitectura.md`: UUID, HLC, borrado suave y `change_log` en la misma transacción.
 - **Una función nueva, o una regla que cambia, no se programa** hasta que su archivo de `docs/reglas/` esté `Aprobada`. Nadie cambia una regla aprobada para que pase una prueba: se consulta.
-- **Toda lógica nueva lleva pruebas**, que citan su regla (`// PC-02.R1`), y `./gradlew build` pasa completo antes de decir «listo».
+- **Toda lógica nueva lleva pruebas**, que citan su regla (`// PC-02.R1`), y `./gradlew build` pasa completo antes de decir «listo». Los archivos `*ReglasTest.kt` solo los cambia el Tester (`TESTER.md` §6).
 - **Librerías:** solo las de `arquitectura.md` §11. Otra requiere al Arquitecto y la aprobación de Leyni.
 - **La tablet tiene datos reales.** Nunca `uninstall*`, `pm clear` ni borrar datos de la app. Procedimiento en `CODIFICADOR.md` §7.
 - **El repositorio es público.** Nunca se suben PDF, apuntes, respaldos, capturas con contenido personal, claves, certificados ni `local.properties`. Tampoco se escriben datos personales en issues o PR.
