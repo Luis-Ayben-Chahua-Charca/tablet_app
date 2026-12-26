@@ -6,7 +6,7 @@
 
 | Sprint | Hito | Objetivo | Issues al crear el tablero | Horas |
 | --- | --- | --- | --- | --- |
-| S1 | `v1.0-funcional` | Cerrar las funciones de la v1 y revisar la arquitectura | 10 | **10** |
+| S1 | `v1.0-funcional` | Cerrar las funciones de la v1 y revisar la arquitectura | 11 | **10,5** |
 | S2 | `v1.0` | Diseño visual y cierre de la v1 | 9 | **20,25** |
 | S3 | `v1.1` | Mismas herramientas en cuaderno y PDF; fondos y color de hoja | 1, de planificación | **11** |
 | S4 | `v1.2` | Seleccionar y corregir trazos | 1, de planificación | **12,75** |
@@ -17,8 +17,8 @@
 | S9 | `v2.0` | Emparejar tablet y PC con conexión cifrada | 1, de planificación | **11** |
 | S10 | `v2.0` | Sincronizar y resolver conflictos sin perder datos | 1, de planificación | **17** |
 | S11 | `v2.0` | Sincronización automática, estado y cierre de la v2 | 1, de planificación | **9** |
-| | | **Hasta la v1.4** | 23 | **73,25** |
-| | | **Hasta la v2.0** | **28** | **136,25** |
+| | | **Hasta la v1.4** | 24 | **73,75** |
+| | | **Hasta la v2.0** | **29** | **136,75** |
 
 El orden mantiene Android hasta la v1.4 y luego la PC, para construir la sincronización una sola vez con todos los tipos de contenido. La v3 (colaboración) no está incluida.
 
@@ -53,7 +53,7 @@ Se abre **cuando el sprint anterior entra en auditoría**, no antes.
 - **Qué cuenta una hora:** tiempo de sesión. *Agentes* es escribir, compilar, probar en el emulador y revisar. *Leyni* es responder, aprobar reglas, probar en la tablet y fusionar. No cuenta las esperas.
 - **Referencia medida:** las etapas 1 a 6 suman unas 11 h entre el primer y el último commit de cada tanda, sin contar lo anterior al primer commit. Los cuadros de texto (RF-05), con sus ViewModels, tomaron unas 2 h.
 - **Ajuste:** se añadió tiempo por las reglas, los PR y la auditoría, que antes no existían. El reparto entre agentes y Leyni es una suposición.
-- **Margen:** hasta la v1.4, sin las 10 h de Figma, son 63,25 h y es razonable que terminen entre 45 y 90. La v2 son unas 63 h, con un margen de 45 a 100: la conexión cifrada y la sincronización no tienen prototipo.
+- **Margen:** hasta la v1.4, sin las 10 h de Figma, son 63,75 h y es razonable que terminen entre 45 y 90. La v2 son unas 63 h, con un margen de 45 a 100: la conexión cifrada y la sincronización no tienen prototipo.
 - **Corrección:** al cerrar cada sprint se comparan las horas reales y se ajusta lo que sigue.
 
 ## 4. Trazabilidad: cómo se sigue un cambio
@@ -87,6 +87,7 @@ El código `S1-04` une este plan con su issue y no cambia, aunque el issue pase 
 | S1-08 | Probar los PDF con JPEG 2000 en Windows (no bloquea) | PQ-27 | Codificador alto | 0,5 | 0,25 | **0,75** | — |
 | S1-09 | Revisar la arquitectura con diagramas y cerrar puntos abiertos (incluye la ADR de PQ-28) | `arquitectura.md` | Arquitecto | 1 | 1 | **2** | — |
 | S1-10 | Auditoría, correcciones y etiqueta `v1.0-funcional` | — | Auditor | 0,5 | 0,75 | **1,25** | todos |
+| S1-11 | Comprobar en la CI la línea «Rol: tester» | `TESTER.md` §6 | Codificador alto | 0,25 | 0,25 | **0,5** | S1-02 |
 
 **Llevan Tester:** S1-04, S1-05 (cuando sus reglas estén aprobadas) y S1-06. Suma unas 0,25 h de agentes por issue. Es una suposición y cabe en el margen, así que los pesos no cambian; se corrige con las horas reales.
 
