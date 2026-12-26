@@ -16,7 +16,7 @@ tablet_app/
 ├── docs/           Requisitos, arquitectura, pruebas y estado
 ├── gradle/         Versiones de las librerías (libs.versions.toml)
 ├── .claude/        Directivas y skills de los agentes
-└── .github/        Plantilla de PR
+└── .github/        Plantilla de PR y CI (workflows/build.yml)
 ```
 
 **Quién depende de quién:** `androidApp` y `desktopApp` → `shared` → `core:domain` → `core:model`. `core:data` implementa `core:domain`, y solo las dos apps lo conocen, para armar las dependencias. `shared` nunca importa `core:data`.
@@ -56,6 +56,7 @@ Las rutas de `shared` parten de `shared/src/commonMain/kotlin/app/cuaderno/`, sa
 | Cómo se dibuja un PDF | `core/data`: `AndroidPdfEngine.kt` (Android) o `PdfBoxEngine.kt` (Windows) |
 | El archivo de respaldo o su restauración | `core/data/src/jvmCommonMain/…/data/backup/` |
 | La versión de una librería | `gradle/libs.versions.toml` y `docs/arquitectura.md` §11 |
+| Lo que GitHub comprueba en cada PR | `.github/workflows/build.yml` y `docs/entorno.md` (CI) |
 
 ## Los módulos
 
@@ -127,7 +128,7 @@ Los guardados corren en `AppServices.saveScope`, que vive tanto como la app: as�
 | [`docs/plan-de-pruebas.md`](docs/plan-de-pruebas.md) | Cómo se verifica |
 | [`docs/pendientes-a-consultar.md`](docs/pendientes-a-consultar.md) | Dudas técnicas abiertas y decididas |
 | [`docs/etapa-7-diseno.md`](docs/etapa-7-diseno.md) | Cómo se aplica el diseño de Figma |
-| [`docs/entorno.md`](docs/entorno.md) | Herramientas y tablet |
+| [`docs/entorno.md`](docs/entorno.md) | Herramientas, tablet y CI |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Ramas, commits y PR |
 | [`AGENTS.md`](AGENTS.md) | Reglas y roles de los agentes |
 
