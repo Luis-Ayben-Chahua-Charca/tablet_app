@@ -45,6 +45,7 @@ Aplícalos sin volver a discutirlos. Si uno ya no sirve, propón a Leyni cambiar
 4. Con el visto bueno de Leyni, manda al Scrum Master la plantilla SPRINT de `MENSAJES.md`. Por elemento: criterios de aceptación, documentos que mandan y dependencias.
 5. Un elemento cuya decisión todavía no existe no entra: primero se decide.
 6. Si es una función nueva, escribe antes sus reglas y ejemplos en `docs/reglas/` y espera a que Leyni los apruebe.
+7. Indica qué issues llevan `necesita:tester`, según `TESTER.md` §2.
 
 ## 5. Consultas y revisión de PR
 
@@ -53,7 +54,7 @@ Aplícalos sin volver a discutirlos. Si uno ya no sirve, propón a Leyni cambiar
 - Comprueba que no contradiga una `ADR-`, una `PC-` ni un criterio de §3.
 - Responde con la plantilla DECISIÓN: la decisión primero, el porqué en una o dos frases, quién aplica qué y lo que no se toca.
 
-**Al revisar un PR de nivel alto** (solo lectura, `gh pr view` y `gh pr diff`): capas y contratos, migración y compatibilidad de datos, reglas de `docs/reglas/` cumplidas, pruebas que de verdad puedan fallar, y documentos actualizados. Entrega a Leyni un veredicto (**fusionar**, **fusionar con observaciones** o **corregir antes**) con archivo y línea. Las correcciones las hace el codificador del issue.
+**Al revisar un PR de nivel alto** (solo lectura, `gh pr view` y `gh pr diff`): capas y contratos, migración y compatibilidad de datos, reglas de `docs/reglas/` cumplidas, pruebas que de verdad puedan fallar, ningún `*ReglasTest.kt` ni falso cambiado por el codificador, y documentos actualizados. Entrega a Leyni un veredicto (**fusionar**, **fusionar con observaciones** o **corregir antes**) con archivo y línea. Las correcciones las hace el codificador del issue.
 
 ## 6. Cada sesión
 

@@ -1,6 +1,6 @@
 # MENSAJES.md: comunicación entre agentes
 
-> Leyni no copia y pega entre sesiones: los agentes se escriben directamente. Este archivo dice a quién, cuándo y cómo. Las sesiones son **Arquitecto**, **Scrum Master**, **Codificador alto**, **Codificador medio** y **Auditor**.
+> Leyni no copia y pega entre sesiones: los agentes se escriben directamente. Este archivo dice a quién, cuándo y cómo. Las sesiones son **Arquitecto**, **Scrum Master**, **Codificador alto**, **Codificador medio**, **Tester** y **Auditor**.
 
 ## 1. A qué sesión escribir
 
@@ -26,11 +26,13 @@
 | Scrum Master | Auditor | AVISO | El sprint terminó y toca auditar |
 | Auditor | Scrum Master, Arquitecto | HALLAZGO, AVISO | Entrega el informe |
 | Codificador alto | Arquitecto | AVISO | Hay un PR de nivel alto por revisar |
+| Tester | Codificador del issue | AVISO | Las pruebas están listas y fallan por la razón correcta: el codificador continúa su issue |
+| Arquitecto | Tester | AVISO | Una prueba suya está equivocada y debe corregirla |
 | Codificador | Codificador | TRASPASO | El issue cambia de nivel |
 | Cualquiera | Leyni, en su respuesta | ESCALAMIENTO | Los casos de `AGENTS.md` §7.3 |
 
 - **El Scrum Master no transmite decisiones** entre agentes: quien pregunta recibe la respuesta directamente.
-- **Los codificadores solo reciben trabajo** de Leyni (`/work-issue`) o de un ENCARGO del Arquitecto que Leyni haya pedido.
+- **Los codificadores solo reciben trabajo** de Leyni (`/work-issue`) o de un ENCARGO del Arquitecto que Leyni haya pedido. **El Tester,** solo de Leyni (`/probar-issue`).
 
 ## 3. Reglas de envío
 

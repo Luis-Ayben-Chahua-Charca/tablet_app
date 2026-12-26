@@ -40,7 +40,7 @@ Son las columnas originales de GitHub, por decisión de Leyni (25/12/2026): los 
 | `tipo:` | `funcion`, `error`, `limpieza`, `diseno`, `prototipo`, `planificacion`, `auditoria`, `infraestructura` |
 | `rol:` | `codificador-alto`, `codificador-medio`, `arquitecto`, `auditor`, `leyni` |
 | `mod:` | `tinta`, `cuadernos`, `texto`, `biblioteca`, `respaldo`, `datos`, `ui`, `windows`, `sync`, `build`, `docs` |
-| `necesita:` | `tablet`, `figma`, `reglas`, `decision` |
+| `necesita:` | `tablet`, `figma`, `reglas`, `decision`, `tester` (qué issues la llevan: `TESTER.md` §2) |
 | Suelta | `bloqueado` |
 
 Las etiquetas que GitHub trae por defecto no se usan. No las borres sin que Leyni lo pida.

@@ -73,6 +73,8 @@ El código `S1-04` une este plan con su issue y no cambia, aunque el issue pase 
 | S1-09 | Revisar la arquitectura con diagramas y cerrar puntos abiertos (incluye la ADR de PQ-28) | `arquitectura.md` | Arquitecto | 1 | 1 | **2** | — |
 | S1-10 | Auditoría, correcciones y etiqueta `v1.0-funcional` | — | Auditor | 0,5 | 0,75 | **1,25** | todos |
 
+**Llevan Tester:** S1-04, S1-05 (cuando sus reglas estén aprobadas) y S1-06. Suma unas 0,25 h de agentes por issue. Es una suposición y cabe en el margen, así que los pesos no cambian; se corrige con las horas reales.
+
 ## S2 · `v1.0`: Diseño visual y cierre de la v1
 
 | N.º | Issue | Origen | Quién | Agentes | Leyni | Total | Depende de |

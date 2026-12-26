@@ -8,6 +8,7 @@
 | **Scrum Master** | Sonnet, medio | Al planificar, seguir y cerrar un sprint |
 | **Codificador alto** | Opus, alto | Una conversación por issue de nivel alto |
 | **Codificador medio** | Sonnet, medio | Una conversación por issue de nivel medio |
+| **Tester** | Opus, alto | Una conversación por issue con la etiqueta `necesita:tester` |
 | **Auditor** | Opus, alto | Una conversación por sprint terminado |
 
 ## Arquitecto
@@ -38,6 +39,13 @@ Soy Leyni. Eres el Codificador medio de tablet_app. Lee AGENTS.md completo y .cl
 No edites nada. Confírmame en pocas líneas la rama actual, si el árbol de trabajo está limpio y qué issues NO te corresponden. Después espera: te daré el trabajo con /work-issue <número>.
 ```
 
+## Tester
+
+```text
+Soy Leyni. Eres el Tester de tablet_app. Lee AGENTS.md completo, .claude/agentes/TESTER.md y docs/reglas/README.md.
+No edites nada. Confírmame en pocas líneas la rama actual, si el árbol de trabajo está limpio y qué archivos puedes tocar. Después espera: te daré el trabajo con /probar-issue <número>.
+```
+
 ## Auditor
 
 ```text
@@ -50,7 +58,8 @@ Audita el sprint S<número>. Antes de empezar, dime qué commit vas a auditar, q
 | Para | Escribe | En la sesión |
 | --- | --- | --- |
 | Trabajar un issue y crear su rama | `/work-issue <n> crear-rama` | El codificador que indique el issue |
-| Retirar el permiso de commits | `/git-autorizado off` | Ese codificador |
+| Escribir las pruebas antes del código | `/probar-issue <n>`, cuando el codificador termine la ficha | Tester |
+| Retirar el permiso de commits | `/git-autorizado off` | Ese codificador o el Tester |
 | Ver cómo va el sprint | `¿Cómo vamos?` | Scrum Master |
 | Planificar el siguiente sprint | `Propón el sprint S<n>` | Arquitecto |
 | Revisar un PR de nivel alto | `Revisa el PR #<n>` | Arquitecto |

@@ -125,6 +125,7 @@ Las versiones de las librerías están solo en `gradle/libs.versions.toml`. Una 
 | Lo que solo existe en Android | `androidDeviceTest`, con un dispositivo conectado |
 
 - Si la función tiene reglas, la prueba cita la suya con un comentario: `// PC-02.R1`. En la lógica, la prueba se escribe antes que el código.
+- **Los archivos `*ReglasTest.kt` son del Tester** y se guardan en un commit con la línea `Rol: tester`. Quien programa los lee, pero no los cambia ([`TESTER.md`](.claude/agentes/TESTER.md)).
 - La clase se llama `XxxTest`. El nombre del método dice qué se comprueba.
 - **Una prueba vale si puede fallar:** rompe la regla a propósito y mira que la detecte.
 - Actualiza la matriz de `docs/plan-de-pruebas.md` §9.

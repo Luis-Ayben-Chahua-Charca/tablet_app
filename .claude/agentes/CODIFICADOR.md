@@ -49,6 +49,8 @@ Es el **primer paso**, antes de leer el código.
 
 Las reglas de la función mandan y las pruebas las citan: `docs/reglas/README.md`.
 
+**Si el issue lleva `necesita:tester`,** las pruebas de las reglas las escribe el Tester antes que tu código (`TESTER.md`). Puedes leerlas y agregar otras en archivos distintos, pero **no editas ningún `*ReglasTest.kt`** ni los falsos que usan. Si una te parece equivocada, detente y manda una CONSULTA al Arquitecto. En los demás issues, las escribes tú.
+
 **Una prueba vale si puede fallar:**
 - **Prueba la operación completa**, no su última pieza: deshacer un borrado se prueba desde el ViewModel, no solo llamando a `restore`.
 - **Comprueba que detecta el error:** rompe a propósito la regla nueva importante, mira que la prueba falle y deshaz el cambio.

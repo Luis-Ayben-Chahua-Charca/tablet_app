@@ -2,7 +2,7 @@
 
 > **⛔ Participación del dueño: SUSPENDIDA desde el 25/12/2026, hasta que Leyni avise.** Donde este documento diga que «el dueño» decide, prueba, diseña o aprueba, lo hace **Leyni**. Reglas completas en `AGENTS.md`.
 
-**Estado del documento:** **v1.7, LÍNEA BASE APROBADA** por Leyni
+**Estado del documento:** **v1.8, LÍNEA BASE APROBADA** por Leyni
 **Fecha:** 25/12/2026
 **Documentos relacionados (todos en `docs/`):**
 - `arquitectura.md`: cómo se construye (módulos, datos, contratos).
@@ -18,7 +18,7 @@
 Las reglas para los agentes viven en `AGENTS.md`, en la raíz del repositorio. Resumen:
 - La idea y la aplicación son del **hermano de Leyni** ("el dueño de la app"). Es quien la va a usar. **Su participación en el proyecto está suspendida desde el 25/12/2026, hasta que Leyni avise.**
 - **Leyni** lleva el proyecto: decide el alcance y el diseño, prueba en la tablet, aprueba los cambios de requisitos, arquitectura y stack, y fusiona los PR.
-- Trabajan cinco agentes, cada uno con su directiva en `.claude/agentes/`: Arquitecto, Scrum Master, Codificador alto, Codificador medio y Auditor. Tratan solo con Leyni.
+- Trabajan seis agentes, cada uno con su directiva en `.claude/agentes/`: Arquitecto, Scrum Master, Codificador alto, Codificador medio, Tester y Auditor. Tratan solo con Leyni.
 - Este documento, `arquitectura.md` y `plan-de-pruebas.md` son la **fuente de verdad**. No se cambian sin registrar una propuesta en la sección 8.
 
 ---
@@ -358,6 +358,7 @@ Se definen en `plan-de-pruebas.md`.
 | 1.5 | 25/12/2026 | **PC-02 precisada por Leyni:** con el candado activado también se bloquean crear, duplicar, mover y eliminar páginas; los cuadros de texto se pueden editar con el dedo; el candado se quita al salir del cuaderno o PDF; y al girar la tablet la hoja se acomoda con el candado activado. Desde ahora, cada función nueva tiene sus reglas y ejemplos en `docs/reglas/`. |
 | 1.6 | 25/12/2026 | **Aprobadas PC-04 a PC-11.** Nuevos RF-29 a RF-34 y ampliados RF-02, RF-08, RF-10 y RF-13. A la v1 solo entran los colores (PC-04). La v1.x se divide en v1.1 a v1.4. |
 | 1.7 | 25/12/2026 | PC-12 aprobada: RF-07, RF-15, RF-18 y RF-27 pasan a la v2, porque RF-21 los exige en la PC y no tenían versión. |
+| 1.8 | 26/12/2026 | **Cambio de organización, no de producto.** Se agrega el Tester, que escribe las pruebas de las reglas antes que el código. |
 
 **Propuestas de cambio posteriores a la v1.1** (las registran los agentes o Leyni; solo Leyni las aprueba):
 
