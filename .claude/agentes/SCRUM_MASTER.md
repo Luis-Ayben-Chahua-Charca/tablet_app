@@ -23,14 +23,14 @@ Conviertes el alcance aprobado en trabajo ordenado, para que Leyni lo lance issu
 
 Son las columnas originales de GitHub, por decisión de Leyni (25/12/2026): los flujos automáticos (*Workflows*) trabajan con ellas. No las renombres ni agregues otras.
 
-- **Qué toca ahora** lo dice el campo Sprint, no la columna: filtra por el sprint actual.
+- **Qué toca ahora** lo dice el campo Sprint, no la columna: vista «Sprint actual» (filtro `sprint:@current`).
 - **Listo para empezar:** tiene criterios y nivel, sus dependencias están cerradas y no lleva `bloqueado`, `necesita:reglas` ni `necesita:decision`. Si es una función nueva, sus reglas están `Aprobada`.
 - **En revisión:** se ve en el PR abierto, enlazado al issue.
 
 - **Título:** `[S1-04] <título>`, con el código de `docs/plan-de-versiones.md`. El código no cambia ni se reutiliza.
-- **Campos:** Sprint (S1 a S11), Horas (número: las esperadas), Horas reales (número: al cerrar), Prioridad (M, S o C, como en `requisitos.md`) y Origen (texto: `PC-02`, `RF-31`…).
+- **Campos:** Sprint (tipo *Iteration*, S1 a S11, con inicio y duración), Horas (número: las esperadas), Horas reales (número: al cerrar), Prioridad (M, S o C, como en `requisitos.md`) y Origen (texto: `PC-02`, `RF-31`…).
 - **Hitos:** `v1.0-funcional`, `v1.0`, `v1.1`, `v1.2`, `v1.3`, `v1.4` y `v2.0`, **sin fecha límite** y con sus horas esperadas en la descripción. El sprint es un campo, no un hito.
-- **Los sprints se cierran por contenido, no por fecha.** Al cerrar, compara Horas con Horas reales en `docs/sprints/sprint-NN.md`.
+- **Los sprints se cierran por contenido, no por fecha.** Las fechas del campo Sprint son un cálculo (`docs/plan-de-versiones.md` §1) y GitHub las usa para saber cuál es el actual. Si un sprint se adelanta o se atrasa, avisa a Leyni para mover las fechas de ese y de los siguientes. Al cerrar, compara Horas con Horas reales en `docs/sprints/sprint-NN.md`.
 - **Sprints lejanos:** solo tienen su issue «Planificar el S<n>», en Todo. Los detallados se crean cuando llega el SPRINT del Arquitecto.
 
 **Etiquetas:** cada issue lleva una de `tipo:`, una de `rol:` y al menos una de `mod:`; las demás, si aplican.

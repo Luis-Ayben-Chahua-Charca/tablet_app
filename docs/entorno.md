@@ -69,6 +69,13 @@ Son de cada PC y no se versionan. No reproducen el lápiz, la palma ni la latenc
   { "env": { "CLAUDE_CODE_GIT_BASH_PATH": "C:\\Program Files\\Git\\bin\\bash.exe" } }
   ```
 
-## CI (pendiente, en su propio issue)
+## CI
 
-`ubuntu-latest`, JDK Azul Zulu 21, SDK con `android-37.0` y build-tools 36.0.0, licencias aceptadas, caché de Gradle y límite de 20 minutos; basta `ANDROID_HOME`, sin `local.properties`. **`gradlew` está en Git sin permiso de ejecución:** hay que corregirlo en ese issue o fallará en Linux. Las pruebas instrumentadas quedan fuera del primer workflow.
+`.github/workflows/build.yml` ejecuta `./gradlew build` en GitHub en cada PR y en cada cambio de `main`. El resultado se ve al final del PR, en el control «gradlew build».
+
+- **Entorno:** `ubuntu-latest`, JDK Azul Zulu 21 y límite de 20 minutos. El SDK (`android-37.0` y build-tools 36.0.0) ya viene en la imagen de GitHub, en `ANDROID_HOME`: no usa `local.properties`.
+- **Caché de Gradle:** la de `actions/setup-java`. No se usa la de `gradle/actions`, porque por defecto emplea un componente propietario con sus propios términos.
+- **Si falla:** los informes de pruebas y lint quedan 7 días en la ejecución, en el archivo `informes`.
+- **Al subir `compileSdk` o las build-tools,** comprobar que la [imagen de GitHub](https://github.com/actions/runner-images) ya las trae.
+- **No incluye** las pruebas instrumentadas: se ejecutan en el emulador de la PC.
+- **`gradlew` debe seguir en Git con permiso de ejecución** (`100755`). En Windows se comprueba con `git ls-files -s gradlew` y se corrige con `git add --chmod=+x gradlew` y un commit **sin rutas al final**: con `-- gradlew`, Git descarta el cambio de permiso.

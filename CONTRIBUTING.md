@@ -85,12 +85,12 @@ git push -u origin <tu-rama>
 | Regla | Qué significa |
 | --- | --- |
 | Todo cambio entra por PR | Nadie sube directo a `main` |
-| `./gradlew build` en verde | Hoy se comprueba en tu equipo. Cuando exista la CI, también en el PR |
+| `./gradlew build` en verde | En tu equipo antes de subir, y en el PR: GitHub lo ejecuta solo ([CI](docs/entorno.md#ci)) |
 | Nivel alto | El Arquitecto lo revisa antes de fusionar |
 | Conversaciones resueltas | Cada comentario queda respondido |
 | **Solo Leyni fusiona**, con *Squash and merge* | No fusiones tu propio PR |
 
-GitHub todavía no obliga a cumplir estas reglas: dependen de quien contribuye.
+GitHub solo obliga a la primera: `main` recibe cambios únicamente por PR con *squash*. Las demás, incluida esperar la CI en verde, dependen de quien contribuye.
 
 Después de fusionar, el issue se cierra solo si el PR llevaba `Closes`. Comprueba que la tarjeta quede en «Done» y borra la rama.
 

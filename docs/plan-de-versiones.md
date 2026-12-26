@@ -1,6 +1,6 @@
 # Plan de versiones y tablero
 
-> **Aprobado por Leyni el 25/12/2026.** Dice qué se construye en cada sprint, hasta la v2.0. No hay fechas de entrega: las horas son un **peso** para comparar y ordenar. El avance se ve en el tablero de GitHub, no aquí. Lo mantiene el Arquitecto.
+> **Aprobado por Leyni el 25/12/2026.** Dice qué se construye en cada sprint, hasta la v2.0. No hay fechas de entrega: las horas son un **peso** para comparar y ordenar, y las fechas de §1 son un cálculo. El avance se ve en el tablero de GitHub, no aquí. Lo mantiene el Arquitecto.
 
 ## 1. Resumen
 
@@ -21,6 +21,21 @@
 | | | **Hasta la v2.0** | **28** | **136,25** |
 
 El orden mantiene Android hasta la v1.4 y luego la PC, para construir la sincronización una sola vez con todos los tipos de contenido. La v3 (colaboración) no está incluida.
+
+### Fechas calculadas
+
+El campo Sprint del tablero es de tipo *Iteration* (Leyni, 26/12/2026) y GitHub exige que cada sprint tenga inicio y duración. **No son un compromiso:** un sprint se cierra por contenido.
+
+| Sprint | Inicio | Fin | | Sprint | Inicio | Fin |
+| --- | --- | --- | --- | --- | --- | --- |
+| S1 | 26/12/2026 | 03/01/2027 | | S7 | 22/02/2027 | 07/03/2027 |
+| S2 | 04/01/2027 | 17/01/2027 | | S8 | 08/03/2027 | 21/03/2027 |
+| S3 | 18/01/2027 | 24/01/2027 | | S9 | 22/03/2027 | 28/03/2027 |
+| S4 | 25/01/2027 | 07/02/2027 | | S10 | 29/03/2027 | 11/04/2027 |
+| S5 | 08/02/2027 | 14/02/2027 | | S11 | 12/04/2027 | 18/04/2027 |
+| S6 | 15/02/2027 | 21/02/2027 | | | | |
+
+**Cálculo:** hasta 11 h por semana, redondeado a semanas completas de lunes a domingo. El S1 incluye además los días que quedaban de diciembre. El ritmo de 11 h es una suposición: se corrige al cerrar el S1 con las horas reales.
 
 ## 2. Por qué los sprints lejanos tienen un solo issue
 

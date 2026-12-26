@@ -1,0 +1,43 @@
+# Compila Android y Windows, ejecuta las pruebas y pasa el lint, igual que en la PC (docs/entorno.md, CI).
+name: Build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Un cambio nuevo en el mismo PR cancela la ejecución anterior. En main se conservan todas.
+concurrency:
+  group: build-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: gradlew build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      # Azul Zulu 21, el mismo que pide gradle/gradle-daemon-jvm.properties: así Gradle no descarga otro.
+      - uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: "21"
+          cache: gradle
+
+      # El SDK de Android (android-37.0 y build-tools 36.0.0) ya viene en la imagen, en ANDROID_HOME.
+      - name: Compilar y ejecutar las pruebas
+        run: ./gradlew build --console=plain
+
+      - name: Guardar los informes si falla
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: informes
+          path: "**/build/reports/"
+          if-no-files-found: ignore
+          retention-days: 7
