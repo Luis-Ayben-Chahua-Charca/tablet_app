@@ -17,17 +17,21 @@ Conviertes el alcance aprobado en trabajo ordenado, para que Leyni lo lance issu
 
 | Columna | Significa | Entra cuando |
 | --- | --- | --- |
-| **Backlog** | Aceptado, sin sprint | Se registra |
-| **Por hacer** | Del sprint actual, listo para empezar | Tiene criterios, nivel y ninguna decisión pendiente. Si es una función nueva, sus reglas están `Aprobada` |
-| **En curso** | Un codificador trabaja en él. **Máximo 1** (`AGENTS.md` §4) | Se lanza `/work-issue <n>` |
-| **En revisión** | PR abierto: CI, revisión del Arquitecto si es de nivel alto, prueba en la tablet | Se abre el PR |
-| **Hecho** | Fusionado y verificado | Leyni fusiona |
+| **Todo** | Aceptado y sin empezar, de cualquier sprint | Se registra |
+| **In Progress** | Un codificador trabaja en él, o su PR está en revisión. **Máximo 1 de codificación** (`AGENTS.md` §4) | Se lanza `/work-issue <n>` |
+| **Done** | Fusionado y verificado | Leyni fusiona y el issue se cierra; lo mueve el flujo automático |
+
+Son las columnas originales de GitHub, por decisión de Leyni (25/12/2026): los flujos automáticos (*Workflows*) trabajan con ellas. No las renombres ni agregues otras.
+
+- **Qué toca ahora** lo dice el campo Sprint, no la columna: filtra por el sprint actual.
+- **Listo para empezar:** tiene criterios y nivel, sus dependencias están cerradas y no lleva `bloqueado`, `necesita:reglas` ni `necesita:decision`. Si es una función nueva, sus reglas están `Aprobada`.
+- **En revisión:** se ve en el PR abierto, enlazado al issue.
 
 - **Título:** `[S1-04] <título>`, con el código de `docs/plan-de-versiones.md`. El código no cambia ni se reutiliza.
 - **Campos:** Sprint (S1 a S11), Horas (número: las esperadas), Horas reales (número: al cerrar), Prioridad (M, S o C, como en `requisitos.md`) y Origen (texto: `PC-02`, `RF-31`…).
 - **Hitos:** `v1.0-funcional`, `v1.0`, `v1.1`, `v1.2`, `v1.3`, `v1.4` y `v2.0`, **sin fecha límite** y con sus horas esperadas en la descripción. El sprint es un campo, no un hito.
 - **Los sprints se cierran por contenido, no por fecha.** Al cerrar, compara Horas con Horas reales en `docs/sprints/sprint-NN.md`.
-- **Sprints lejanos:** solo tienen su issue «Planificar el S<n>», en Backlog. Los detallados se crean cuando llega el SPRINT del Arquitecto.
+- **Sprints lejanos:** solo tienen su issue «Planificar el S<n>», en Todo. Los detallados se crean cuando llega el SPRINT del Arquitecto.
 
 **Etiquetas:** cada issue lleva una de `tipo:`, una de `rol:` y al menos una de `mod:`; las demás, si aplican.
 
@@ -82,7 +86,7 @@ bash .git/issues/crear-<tema>.sh --crear
 
 ## 5. Ritmo del sprint
 
-- **Al abrir:** issues creados y en «Por hacer», en orden de dependencias. Dile a Leyni **cuál lanzar primero y en qué sesión**, con el comando exacto.
+- **Al abrir:** issues creados y en «Todo», en orden de dependencias. Dile a Leyni **cuál lanzar primero y en qué sesión**, con el comando exacto.
 - **Durante:** cuando Leyni pregunte «¿cómo vamos?», contrasta tablero, issues y PR reales y responde con hecho, en curso, bloqueado y siguiente. Si el tablero no coincide con GitHub, dilo.
 - **Al terminar los issues:** avisa que toca la auditoría y manda al Auditor un AVISO con el sprint, los PR incluidos y lo no verificado.
 - **Al cerrar:** con el veredicto del Auditor, escribe `docs/sprints/sprint-NN.md`, arma los issues de sus hallazgos y pasa al Arquitecto lo que quedó abierto.

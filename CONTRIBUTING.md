@@ -17,7 +17,7 @@ git switch -c <tipo>/<numero-issue>-<descripcion-corta>
 
 Ejemplo: `feat/12-candado-vista`
 
-**Luego mueve la tarjeta a «En curso».** Este paso es manual. Una rama es un issue, y en la carpeta de trabajo hay una sola rama en curso a la vez.
+**Luego mueve la tarjeta a «In Progress».** Este paso es manual. Una rama es un issue, y en la carpeta de trabajo hay una sola rama en curso a la vez.
 
 ## 2. Commits: Conventional Commits
 
@@ -78,7 +78,7 @@ git push -u origin <tu-rama>
 - **Título:** con el formato de un commit. Al fusionar con *squash*, conviene que sea el mensaje que quede en `main`.
 - **Descripción:** GitHub la llena con la [plantilla](.github/pull_request_template.md); complétala entera. Lleva `Closes #<n>` si termina el issue, o `Refs #<n>` si es un avance parcial.
 - **No verificado:** lo que no se pudo comprobar se escribe. Un PR sin prueba en la tablet se puede abrir, pero debe decirlo.
-- Mueve la tarjeta a **«En revisión»**.
+- La tarjeta sigue en «In Progress» hasta que se fusione.
 
 ## 5. Revisión y fusión
 
@@ -92,7 +92,7 @@ git push -u origin <tu-rama>
 
 GitHub todavía no obliga a cumplir estas reglas: dependen de quien contribuye.
 
-Después de fusionar, el issue se cierra solo si el PR llevaba `Closes`. Comprueba que la tarjeta quede en «Hecho» y borra la rama.
+Después de fusionar, el issue se cierra solo si el PR llevaba `Closes`. Comprueba que la tarjeta quede en «Done» y borra la rama.
 
 ## 6. Preparar el entorno
 
@@ -132,8 +132,8 @@ Las versiones de las librerías están solo en `gradle/libs.versions.toml`. Una 
 ## Lista rápida
 
 1. `git switch main`, `git pull --ff-only` y `git switch -c tipo/numero-descripcion`
-2. Tarjeta a «En curso»
+2. Tarjeta a «In Progress»
 3. Commits pequeños: `tipo(alcance): descripción` y `Refs #numero`
 4. `./gradlew build` en verde, y la tablet si algo se ve o se toca
 5. `git push -u origin tu-rama` y PR con la plantilla y `Closes #numero`
-6. Tarjeta a «En revisión»; Leyni fusiona
+6. Leyni fusiona y la tarjeta pasa a «Done»
