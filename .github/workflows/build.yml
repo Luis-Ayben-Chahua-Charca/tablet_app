@@ -1,4 +1,5 @@
 # Compila Android y Windows, ejecuta las pruebas y pasa el lint, igual que en la PC (docs/entorno.md, CI).
+# En los PR comprueba antes que solo el Tester haya cambiado sus pruebas.
 name: Build
 
 on:
@@ -20,7 +21,25 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      # Con todo el historial: la comprobación siguiente recorre los commits del PR.
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # Los *ReglasTest.kt solo los cambia el Tester (TESTER.md §6). Es el mismo comando de /work-issue §6.
+      - name: Comprobar las pruebas del Tester
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          commits=$(git log "origin/$BASE_REF..$HEAD_SHA" --invert-grep --grep='^Rol: tester$' --format='%h %s' -- '*ReglasTest.kt')
+          if [ -n "$commits" ]; then
+            echo "::error::Hay commits que cambian un *ReglasTest.kt sin la línea «Rol: tester» (TESTER.md §6). La lista está en este paso."
+            echo "$commits"
+            exit 1
+          fi
+          echo "Ningún commit del PR cambia un *ReglasTest.kt sin «Rol: tester»."
 
       # Azul Zulu 21, el mismo que pide gradle/gradle-daemon-jvm.properties: así Gradle no descarga otro.
       - uses: actions/setup-java@v6

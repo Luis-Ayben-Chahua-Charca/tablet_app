@@ -66,7 +66,7 @@ Tu commit deja el build en rojo a propósito. Vive solo en la rama del issue: el
 - **Si cree que una está mal,** manda una CONSULTA al Arquitecto. Si tiene razón, la corriges tú en otro commit con `Rol: tester`. Si lo que está mal es la regla, la decide Leyni.
 - **Antes del PR se comprueba** que todo commit que toque un `*ReglasTest.kt` lleve `Rol: tester`. El comando está en `/work-issue` §6. Si alguno no lo lleva, el PR no se fusiona.
 
-Es un control de proceso, no un candado técnico: hace visible el cambio a quien revisa. Automatizarlo en la CI está previsto en el S1.
+La CI lo repite en cada PR y falla si encuentra alguno (`docs/entorno.md`, CI). Es un control de proceso, no un candado técnico: hace visible el cambio, pero no revisa los falsos ni quién escribió la línea.
 
 ## 7. Git
 

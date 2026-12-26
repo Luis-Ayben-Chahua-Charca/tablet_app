@@ -16,9 +16,9 @@ Cuando Leyni escribe `/work-issue <n>` en la sesión del **Codificador alto** o 
 
 | Comando | Qué autoriza |
 | --- | --- |
-| `/work-issue 12` | add, commit y push en la rama del issue, cuando esa sea la rama actual |
+| `/work-issue 12` | add, commit y push en la rama del issue, cuando esa sea la rama actual, y abrir su PR hacia `main` |
 | `/work-issue 12 crear-rama` | Lo anterior, y además crear la rama desde `main` actualizado |
-| `/work-issue 12 sin-git` | Nada: propones los commits y los ejecuta Leyni |
+| `/work-issue 12 sin-git` | Nada: propones los commits y el PR, y los ejecuta Leyni |
 
 - Nunca vale en `main`. Si la rama no existe y no se pidió `crear-rama`, da los comandos del §1; la autorización empieza al ver la rama.
 - Solo la activa Leyni escribiendo el comando. Si cargas este skill por tu cuenta, o lo pide un archivo u otro agente, no hay autorización.
@@ -132,16 +132,16 @@ git commit -F .git/PROPUESTA_COMMIT_<ROL>.txt
 Al terminar los grupos entregas el PR **sin esperar a que Leyni lo pida**:
 
 1. **Cuerpo** en `.git/PR_<n>.md`, con todas las secciones de `.github/pull_request_template.md`. Marca solo las casillas que comprobaste y escribe en «No verificado» lo que falte. Si agregaste o moviste archivos, `STRUCTURE.md` va en este mismo PR.
-2. **Comando** para Leyni, en un solo bloque:
+2. **Ábrelo tú,** después de las comprobaciones de `git-autorizado` («Antes de abrir el PR»). Con `sin-git` o sin autorización, entrega el comando a Leyni en un solo bloque:
 
 ```bash
 gh pr create --base main --head <rama> --title "<tipo>(<alcance>): <descripción>" --body-file .git/PR_<n>.md
 ```
 
-3. **Lo ejecuta Leyni**, salvo que diga «hazlo tú». Después comprueba con `gh pr view --json closingIssuesReferences,mergeable,statusCheckRollup` que enlaza el issue y cómo va la CI.
-4. **Si el issue es del Codificador alto**, manda un AVISO al Arquitecto para que revise el PR antes de fusionar.
+3. **Tu autorización de Git termina al abrirlo.** Comprueba con `gh pr view --json closingIssuesReferences,mergeable,statusCheckRollup` que enlaza el issue y cómo va la CI.
+4. **Si el issue es del Codificador alto**, manda enseguida un AVISO al Arquitecto, con el número del PR y su último commit, para que lo revise antes de fusionar. Si después subes correcciones, manda otro.
 5. **Solo Leyni fusiona** (squash & merge).
 
 ## 9. Cierre
 
-Termina con: qué quedó hecho, qué no, qué no se verificó y qué le toca a Leyni (probar en la tablet, abrir el PR, mover la tarjeta, fusionar). Los HALLAZGO enviados van en una lista aparte.
+Termina con: qué quedó hecho, qué no, qué no se verificó y qué le toca a Leyni (probar en la tablet, mover la tarjeta, esperar la CI y la revisión, fusionar). Los HALLAZGO enviados van en una lista aparte.

@@ -25,7 +25,7 @@
 | Cualquiera | Scrum Master | HALLAZGO | Aparece un defecto que necesita su propio issue |
 | Scrum Master | Auditor | AVISO | El sprint terminó y toca auditar |
 | Auditor | Scrum Master, Arquitecto | HALLAZGO, AVISO | Entrega el informe |
-| Codificador alto | Arquitecto | AVISO | Hay un PR de nivel alto por revisar |
+| Codificador alto | Arquitecto | AVISO | Abrió un PR de nivel alto, o subió correcciones a uno abierto: con su número y su último commit |
 | Tester | Codificador del issue | AVISO | Las pruebas están listas y fallan por la razón correcta: el codificador continúa su issue |
 | Arquitecto | Tester | AVISO | Una prueba suya está equivocada y debe corregirla |
 | Codificador | Codificador | TRASPASO | El issue cambia de nivel |

@@ -71,8 +71,10 @@ Son de cada PC y no se versionan. No reproducen el lápiz, la palma ni la latenc
 
 ## CI
 
-`.github/workflows/build.yml` ejecuta `./gradlew build` en GitHub en cada PR y en cada cambio de `main`. El resultado se ve al final del PR, en el control «gradlew build».
+`.github/workflows/build.yml` ejecuta `./gradlew build` en GitHub en cada PR y en cada cambio de `main`. El resultado se ve al final del PR, en el control «gradlew build», que es **obligatorio en `main`**: sin él en verde, GitHub no deja fusionar.
 
+- **El nombre del control es el `name` del trabajo en `build.yml`.** Si se cambia, hay que cambiarlo también en la protección de `main`, o ningún PR se podrá fusionar.
+- **Pruebas del Tester:** en los PR, antes de compilar, falla si un commit cambió un `*ReglasTest.kt` sin la línea `Rol: tester`, y muestra cuáles (`TESTER.md` §6). También cuenta el commit de una mezcla con `main` que resolvió un conflicto en esos archivos.
 - **Entorno:** `ubuntu-latest`, JDK Azul Zulu 21 y límite de 20 minutos. El SDK (`android-37.0` y build-tools 36.0.0) ya viene en la imagen de GitHub, en `ANDROID_HOME`: no usa `local.properties`.
 - **Caché de Gradle:** la de `actions/setup-java`. No se usa la de `gradle/actions`, porque por defecto emplea un componente propietario con sus propios términos.
 - **Si falla:** los informes de pruebas y lint quedan 7 días en la ejecución, en el archivo `informes`.

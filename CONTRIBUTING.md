@@ -90,9 +90,9 @@ git push -u origin <tu-rama>
 | Conversaciones resueltas | Cada comentario queda respondido |
 | **Solo Leyni fusiona**, con *Squash and merge* | No fusiones tu propio PR |
 
-GitHub solo obliga a la primera: `main` recibe cambios únicamente por PR con *squash*. Las demás, incluida esperar la CI en verde, dependen de quien contribuye.
+GitHub obliga a dos: `main` solo recibe cambios por PR con *squash* y con la CI en verde. Las demás dependen de quien contribuye.
 
-Después de fusionar, el issue se cierra solo si el PR llevaba `Closes`. Comprueba que la tarjeta quede en «Done» y borra la rama.
+Después de fusionar, el issue se cierra solo si el PR llevaba `Closes`. Comprueba que la tarjeta quede en «Done». GitHub borra la rama al fusionar; la copia local se borra aparte.
 
 ## 6. Preparar el entorno
 
@@ -125,7 +125,7 @@ Las versiones de las librerías están solo en `gradle/libs.versions.toml`. Una 
 | Lo que solo existe en Android | `androidDeviceTest`, con un dispositivo conectado |
 
 - Si la función tiene reglas, la prueba cita la suya con un comentario: `// PC-02.R1`. En la lógica, la prueba se escribe antes que el código.
-- **Los archivos `*ReglasTest.kt` son del Tester** y se guardan en un commit con la línea `Rol: tester`. Quien programa los lee, pero no los cambia ([`TESTER.md`](.claude/agentes/TESTER.md)).
+- **Los archivos `*ReglasTest.kt` son del Tester** y se guardan en un commit con la línea `Rol: tester`. Quien programa los lee, pero no los cambia ([`TESTER.md`](.claude/agentes/TESTER.md)). La CI rechaza el PR si un commit los cambia sin esa línea.
 - La clase se llama `XxxTest`. El nombre del método dice qué se comprueba.
 - **Una prueba vale si puede fallar:** rompe la regla a propósito y mira que la detecte.
 - Actualiza la matriz de `docs/plan-de-pruebas.md` §9.

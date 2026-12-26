@@ -6,7 +6,7 @@
 
 **Versión en curso:** v1 (MVP Android)
 **Etapa actual:** 6 terminada (respaldo y restauración, probado con desinstalación). Siguen los ajustes que aprobó Leyni (PC-02 y PQ-25) y luego la etapa 7, diseño visual, que cierra la v1.
-**Última actualización:** 26/12/2026 (tablero creado y rol Tester)
+**Última actualización:** 26/12/2026 (tablero, rol Tester y CI)
 
 ## Hecho
 - **Etapa 1:** proyecto base KMP (Android + Desktop) corriendo en el emulador y en Windows.
@@ -45,7 +45,7 @@
 - **Plan por sprints (Leyni, 25/12/2026):** **S0**, organización: directivas, skills, CI, plantillas, tablero e issues. **S1**, cierre funcional: PC-02, PC-04, PQ-25, PQ-06, PQ-22 y PQ-27, y etiqueta `v1.0-funcional`. **S2**, diseño visual con el Figma que entregue Leyni, y etiqueta `v1.0`. **S3 a S6**, v1.1 a v1.4. **S7 a S11**, v2.0. Detalle y horas en `docs/plan-de-versiones.md`.
 - **Entorno de la PC de Leyni (25/12/2026):** compila, pasa las pruebas y ejecuta la app en Windows y en los emuladores (`docs/entorno.md`). Falta conectar la tablet: medidas en dp, versión instalada y firma.
 - **Nuevas funciones aprobadas (25/12/2026):** PC-04 a PC-11. A la v1 solo entran los colores (PC-04), cuyas reglas faltan escribir. Antes de la v1.1 hay que decidir el lienzo común (PQ-28).
-- **Tablero (26/12/2026):** Project 8 de GitHub, con los 28 issues del plan. El campo Sprint es de tipo *Iteration*, con fechas calculadas (`plan-de-versiones.md` §1). Vistas «Sprint actual», «Por sprint», «S1», «S2» y «Con Tester». `main` está protegida; falta exigir la CI cuando exista (issue 5).
+- **Tablero (26/12/2026):** Project 8 de GitHub, con los 29 issues del plan. El campo Sprint es de tipo *Iteration*, con fechas calculadas (`plan-de-versiones.md` §1). Vistas «Sprint actual», «Por sprint», «S1», «S2» y «Con Tester». `main` está protegida y ya exige la CI en verde.
 - **Tester (26/12/2026):** escribe las pruebas antes que el código en los issues con `necesita:tester` (`.claude/agentes/TESTER.md`). Se estrena con PC-02.
 - **Método de reglas por función (25/12/2026):** `docs/reglas/README.md`. Se estrena con PC-02. Falta la comprobación automática en Gradle, en un issue del S1.
 - **Antes de instalar en la tablet desde la PC de Leyni:** respaldo de la app fuera de la tablet. La versión instalada se firmó en otra PC y Android puede rechazar la actualización (`.claude/agentes/CODIFICADOR.md` §7).
