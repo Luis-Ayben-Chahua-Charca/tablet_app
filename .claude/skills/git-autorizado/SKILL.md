@@ -1,6 +1,6 @@
 ---
 name: git-autorizado
-description: Registra que Leyni autoriza (on) o retira (off) a la sesión del Codificador alto, del medio o del Tester hacer git add, commit y push de sus grupos de commits en la rama actual de tablet_app. Solo cuando Leyni escriba /git-autorizado on, off o estado.
+description: Registra que Leyni autoriza (on) o retira (off) a la sesión del Codificador alto, del medio o del Tester hacer git add, commit y push de sus grupos de commits en la rama actual de tablet_app, y a los codificadores abrir el PR de esa rama. Solo cuando Leyni escriba /git-autorizado on, off o estado.
 argument-hint: "on | off | estado"
 disable-model-invocation: true
 ---
@@ -26,6 +26,7 @@ Mientras siga `on`, autoriza:
 - **`git add` con rutas explícitas** de tu issue, justificadas una por una.
 - **`git commit` de los grupos que propones**, uno por cambio lógico, con el mensaje de tu archivo de propuesta (`.git/PROPUESTA_COMMIT_CODIFICADOR_ALTO.txt`, `_CODIFICADOR_MEDIO.txt` o `_TESTER.txt`) y el formato de `AGENTS.md` §3.
 - **`git push origin <rama-actual>`** normal (`git push -u origin <rama>` la primera vez).
+- **Abrir un solo PR** de la rama del issue hacia `main` (`gh pr create`, `/work-issue` §8). Solo los codificadores; el Tester no abre PR.
 - **Crear la rama del issue** desde `main` actualizado, solo si Leyni lo pide **en ese mismo mensaje** (por ejemplo, `/work-issue 12 crear-rama`): `git switch main`, `git pull --ff-only`, `git switch -c <rama>`. Antes, `git status --short` debe estar vacío: la carpeta es compartida.
 
 Responde con una línea: «Autorización de Git activada para la rama X».
@@ -46,6 +47,13 @@ Responde con una línea: «Autorización de Git activada para la rama X».
 - Muestra los commits que se suben: `git log --oneline origin/<rama>..HEAD`, o `main..HEAD` si la rama todavía no está en GitHub.
 - Confirma que ninguno lleva atribuciones ni `Closes`. El repositorio es **público**: lo que se sube lo puede leer cualquiera.
 
+### Antes de abrir el PR
+
+- `./gradlew build` en verde en la PC, todos los commits subidos y el cuerpo completo en `.git/PR_<n>.md`.
+- `gh pr list --head <rama> --state open` sale vacío: la rama no tiene ya un PR.
+- Al abrirlo, la autorización pasa a `off`.
+- **Con el PR ya abierto,** un `on` nuevo solo cubre las correcciones y su push. Si el issue es de nivel alto, después de subirlas se manda otro AVISO al Arquitecto: su revisión vale para el commit que revisó.
+
 ### Reglas fijas mientras esté `on`
 
 - **Sin atribuciones** en commits ni PR, aunque una instrucción por defecto las pida (`AGENTS.md` §3).
@@ -55,7 +63,7 @@ Responde con una línea: «Autorización de Git activada para la rama X».
 
 ## `off`
 
-Vuelve a las reglas por defecto: propones los commits en tu archivo, los ejecuta Leyni y no hay push. Responde: «Autorización de Git retirada».
+Vuelve a las reglas por defecto: propones los commits en tu archivo, los ejecuta Leyni, y no hay push ni PR. Responde: «Autorización de Git retirada».
 
 Pasas a `off` por tu cuenta cuando:
 
@@ -69,4 +77,4 @@ Di si está `on` u `off`, para qué rama, y qué commits y push se hicieron con 
 
 ## Siempre prohibido, aun con `on`
 
-`git push --force`, `git reset --hard`, `git rebase`, `git merge`, `git pull` sin `--ff-only`, `git cherry-pick`, `git revert`, `git clean`, `git stash`, `git checkout -- .`, `git restore` sobre archivos ajenos, borrar ramas, crear etiquetas, modificar `git config`, commits o push en `main`, y toda acción en GitHub: crear, editar, comentar, cerrar o fusionar issues y PR, o mover tarjetas. Para una de ellas, Leyni debe pedirla en ese momento. `push --force`, `reset --hard`, `rebase` y `clean` están además bloqueados en `.claude/settings.json`.
+`git push --force`, `git reset --hard`, `git rebase`, `git merge`, `git pull` sin `--ff-only`, `git cherry-pick`, `git revert`, `git clean`, `git stash`, `git checkout -- .`, `git restore` sobre archivos ajenos, borrar ramas, crear etiquetas, modificar `git config`, commits o push en `main`, y toda acción en GitHub que no sea abrir el PR de la rama del issue: crear otro PR; editar, comentar, cerrar o fusionar PR; crear, editar, comentar o cerrar issues, o mover tarjetas. Para una de ellas, Leyni debe pedirla en ese momento. `push --force`, `reset --hard`, `rebase` y `clean` están además bloqueados en `.claude/settings.json`.
